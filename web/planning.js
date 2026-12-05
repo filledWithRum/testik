@@ -54,6 +54,74 @@ function renderSummary(data) {
     <div class="planning-kpis">${kpis.map(([label, value]) => `<div class="planning-kpi"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>`;
 }
 
+function renderVerdict(data) {
+  const root = byId('planning-verdict');
+  if (!data.comparison) {
+    const result = data.proposed;
+    root.innerHTML = `<div class="verdict-head"><div>
+        <span class="eyebrow">Короткий ответ</span>
+        <h2>${tonnes(result.on_time_kg)} в срок</h2>
+      </div></div>
+      <p class="verdict-lead">Без рейса — ${tonnes(result.unassigned_kg)}, авиацией — ${tonnes(result.air_kg)},
+      расходы — ${rubles(result.cost_rub)}. Это расчёт для загруженного плана; решение принимает человек.</p>`;
+    return;
+  }
+  const base = data.comparison.base;
+  const cautious = data.comparison.cautious;
+  const alternative = data.policy === 'base' ? 'cautious' : 'base';
+  const alternativeLabel = alternative === 'base' ? 'базовую' : 'осторожную';
+  const biases = Object.values(data.retrospective?.forecast_check?.mae_cm || {})
+    .map(row => row.bias).filter(Number.isFinite);
+  const maxBias = biases.length ? Math.max(...biases) : null;
+  const risk = maxBias != null && maxBias > 0
+    ? `она опирается на нижнюю границу интервала, тогда как точечный прогноз на этой проверке завышал глубину до +${amount(maxBias)} см`
+    : 'она опирается на нижнюю границу интервала вместо точки';
+  root.innerHTML = `<div class="verdict-head"><div>
+      <span class="eyebrow">Короткий ответ</span>
+      <h2>Базовая дешевле, осторожная — консервативнее</h2>
+      <p class="verdict-lead">Если важнее стоимость и объём — выбирайте базовую. Если важнее гарантия
+      прохода по глубине — осторожную: ${risk}.</p>
+    </div></div>
+    <div class="verdict-options">
+      <article class="verdict-option" data-tone="base">
+        <div class="verdict-option-head"><h3>Базовая</h3><span class="verdict-tag">дешевле</span></div>
+        <small>Точечный прогноз</small>
+        <strong class="verdict-value">${tonnes(base.on_time_kg)} <span>в срок</span></strong>
+        <dl class="verdict-stats">
+          <div><dt>Расходы</dt><dd>${rubles(base.cost_rub)}</dd></div>
+          <div><dt>Авиация</dt><dd>${tonnes(base.air_kg)}</dd></div>
+          <div><dt>Без рейса</dt><dd>${tonnes(base.unassigned_kg)}</dd></div>
+        </dl>
+      </article>
+      <article class="verdict-option" data-tone="cautious">
+        <div class="verdict-option-head"><h3>Осторожная</h3><span class="verdict-tag">нижняя граница</span></div>
+        <small>Проверка по худшему краю интервала</small>
+        <strong class="verdict-value">${tonnes(cautious.on_time_kg)} <span>в срок</span></strong>
+        <dl class="verdict-stats">
+          <div><dt>Расходы</dt><dd>${rubles(cautious.cost_rub)}</dd></div>
+          <div><dt>Авиация</dt><dd>${tonnes(cautious.air_kg)}</dd></div>
+          <div><dt>Без рейса</dt><dd>${tonnes(cautious.unassigned_kg)}</dd></div>
+        </dl>
+      </article>
+    </div>
+    <p class="verdict-note"><strong>Разница осторожной к базовой:</strong>
+      ${signedAmount(cautious.cost_rub - base.cost_rub, rubles)} по расходам,
+      ${signedAmount(cautious.on_time_kg - base.on_time_kg, tonnes)} в срок,
+      ${signedAmount(cautious.air_kg - base.air_kg, tonnes)} авиацией.
+      Это цена страховки от завышения прогноза, а не более выгодный план по деньгам.</p>
+    <div class="verdict-actions">
+      <button class="button plan-primary" type="button" data-scroll-comparison>Смотреть сравнение</button>
+      <button class="button" type="button" data-show-policy="${alternative}">Разобрать ${alternativeLabel}</button>
+    </div>`;
+  root.querySelector('[data-scroll-comparison]').addEventListener('click', () => {
+    byId('comparison-title').scrollIntoView({behavior: 'smooth', block: 'start'});
+  });
+  root.querySelector('[data-show-policy]').addEventListener('click', event => {
+    byId('policy').value = event.currentTarget.dataset.showPolicy;
+    fetchReport();
+  });
+}
+
 function renderWalkthrough(data) {
   const select = byId('walkthrough-shipment');
   const id = select.value;
@@ -265,6 +333,7 @@ async function fetchReport() {
     if (controller.signal.aborted) return;
     syncDemoOptions(data.demo_options);
     renderSummary(data);
+    renderVerdict(data);
     renderWalkthrough(data);
     renderShipments(data);
     renderComparisonChart(data, policy => {
