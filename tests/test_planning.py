@@ -109,6 +109,30 @@ class PlanningTests(unittest.TestCase):
             self.assertTrue(all(row["depth_check"] for row in report["retrospective"]["proposed_crossings"]))
             self.assertEqual(len(report["retrospective"]["forecast_check"]["observations"]), 10)
 
+    def test_demo_compares_both_policies_with_the_same_adjusted_resources(self):
+        baseline = run_demo(self.model, "base")
+        restricted = run_demo(self.model, "base", allow_air=False, lightering_kg=0, compare=True)
+        self.assertEqual(restricted["comparison"]["base"], restricted["proposed"])
+        for policy in ("base", "cautious"):
+            self.assertEqual(restricted["comparison"][policy]["air_kg"], 0)
+        self.assertNotIn("lightering", {trip["id"] for trip in restricted["trips"]})
+        self.assertEqual(restricted["forecast"], baseline["forecast"])
+        self.assertEqual(restricted["retrospective"]["reference"], baseline["retrospective"]["reference"])
+        self.assertLess(restricted["proposed"]["on_time_kg"], baseline["proposed"]["on_time_kg"])
+
+    def test_replay_scores_compare_the_same_days_and_keep_the_sign_of_bias(self):
+        result = run_demo(self.model, "base")
+        replay = result["retrospective"]["forecast_check"]
+        key = "kuyga_severny_cm"
+        last = result["forecast"]["observed_today"][key]
+        rows = replay["observations"]
+        errors = [result["forecast"]["water"][row["date"].isoformat()][key]["value_cm"] - row[key] for row in rows]
+        metrics = replay["mae_cm"][key]
+        self.assertEqual(metrics["n"], len(rows))
+        self.assertEqual(metrics["last_measurement_mae"], round(sum(abs(last - row[key]) for row in rows) / len(rows), 1))
+        self.assertEqual(metrics["bias"], round(sum(errors) / len(errors), 1))
+        self.assertGreater(metrics["bias"], 0)
+
 
 if __name__ == "__main__":
     unittest.main()

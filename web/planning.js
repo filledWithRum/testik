@@ -43,13 +43,51 @@ function renderSummary(data) {
     ['Предложено доставить в договорный срок', tonnes(data.proposed.on_time_kg)],
     ['Полные расходы остатка плана', rubles(data.proposed.cost_rub)]
   ];
+  const options = data.demo_options;
   byId('planning-summary').innerHTML = `<p class="planning-alert">
     <strong>${escapeText(data.name)} · ${formatDate(data.forecast.as_of)}</strong><br>
     ${data.data_status === 'synthetic'
       ? 'Партии, ресурсы и цены заданы для сценария. Встроенный пример использует открытые наблюдения по воде и исторические данные по льду.'
       : 'Открытые входные данные. Доступность транспорта и ограничения проверяются для каждого рейса.'}
-    Результат — предложение для согласования.</p>
+    ${options ? `<br><strong>В расчёте:</strong> ${options.allow_air ? 'авиация доступна' : 'авиация отключена'} · перевалка до ${tonnes(options.lightering_kg)}.` : ''}
+    <br>Результат — предложение для согласования; решение принимает человек.</p>
     <div class="planning-kpis">${kpis.map(([label, value]) => `<div class="planning-kpi"><span>${label}</span><strong>${value}</strong></div>`).join('')}</div>`;
+}
+
+function renderWalkthrough(data) {
+  const select = byId('walkthrough-shipment');
+  const id = select.value;
+  const shipment = data.shipments.find(row => row.id === id)
+    || data.shipments.find(row => row.at_risk_kg > 0) || data.shipments[0];
+  if (select.options.length !== data.shipments.length
+      || data.shipments.some((row, i) => select.options[i]?.value !== row.id || select.options[i].text !== row.label)) {
+    select.replaceChildren(...data.shipments.map(row => new Option(row.label, row.id)));
+  }
+  select.value = shipment.id;
+  const blocked = shipment.approved_trips.find(row => row.feasible_kg < row.requested_kg);
+  const check = blocked && data.trip_checks.find(trip => trip.id === blocked.id);
+  const reason = check
+    ? `<h3>${escapeText(check.label)}</h3>
+       <p>В исходном рейсе исполнимо ${tonnes(blocked.feasible_kg)} из ${tonnes(blocked.requested_kg)}.</p>
+       <small>${check.notes.slice(0, 2).map(escapeText).join(' ')}</small>`
+    : `<p>${shipment.at_risk_kg
+      ? 'Исходный график не закрывает нужный объём к дате потребности.'
+      : 'Исходный график покрывает объём к дате потребности.'}</p>`;
+  const orders = shipment.recommendations.map(row => `<li>
+      <strong>${tonnes(row.mass_kg)}</strong> · ${escapeText(row.label)} · прибытие ${formatDate(row.arrives_on)}
+    </li>`).join('');
+  byId('walkthrough-results').innerHTML = `<div class="walkthrough">
+    <article class="walkthrough-step"><span class="step-label">1 · Риск</span>
+      <strong class="step-value">${tonnes(shipment.at_risk_kg)}</strong>
+      <p>Столько по исходному плану под риском к ${formatDate(shipment.need_by)}.</p></article>
+    <article class="walkthrough-step"><span class="step-label">2 · Причина</span>${reason}</article>
+    <article class="walkthrough-step"><span class="step-label">3 · Решение</span>
+      <strong class="step-value">${tonnes(shipment.still_at_risk_kg)}</strong>
+      <p>Остаётся под риском после пересчёта.</p>
+      ${orders ? `<ul>${orders}</ul>` : '<p>Новых назначений нет.</p>'}
+      ${shipment.unassigned_kg ? `<small>Без рейса: ${tonnes(shipment.unassigned_kg)}.</small>` : ''}
+    </article>
+  </div>`;
 }
 
 function renderShipments(data) {
@@ -76,18 +114,14 @@ function renderShipments(data) {
 }
 
 function renderComparison(data) {
-  const variants = [
-    ...(data.retrospective ? [['Реконструкция «как было»', data.retrospective.reference]] : []),
-    ['Исходный план при прогнозе', data.approved],
-    ['С корректировкой', data.proposed]
-  ];
-  const rows = variants.map(([label, result]) => [
+  const variants = comparisonVariants(data, true);
+  const rows = variants.map(({label, result}) => [
     label,
     tonnes(result.on_time_kg) + (result.on_time_percent == null ? '' : ` (${amount(result.on_time_percent)}%)`),
     tonnes(result.late_kg) + (result.max_delay_days ? `, до ${result.max_delay_days} дн.` : ''),
     tonnes(result.unassigned_kg), tonnes(result.air_kg), rubles(result.cost_rub)
   ]);
-  const stocks = variants.flatMap(([label, result]) => result.stocks.map(stock => [
+  const stocks = variants.flatMap(({label, result}) => result.stocks.map(stock => [
     label, escapeText(places[stock.destination] || stock.destination),
     escapeText(data.shipments.find(row => row.destination === stock.destination && row.cargo_type === stock.cargo_type)?.label || stock.cargo_type),
     formatDate(stock.first_shortage_on), amount(stock.days_short), tonnes(stock.shortage_kg),
@@ -155,7 +189,7 @@ function renderValidation(data) {
   const windows = Object.entries(retro.window_check).map(([key, row]) => [
     series[key], amount(row.checked_days), amount(row.false_open_days), amount(row.missed_depth_days)
   ]);
-  byId('validation-results').innerHTML = `<p class="planning-copy">Ошибки выпуска на 20 сентября: ${replay}.</p>
+  byId('validation-results').innerHTML = `<p class="planning-copy">Ошибки выпуска ${formatDate(data.forecast.as_of)}: ${replay}.</p>
     ${table('Проверка окон по глубинам', ['Участок', 'Дней с промером', 'Глубины не хватило в окне', 'Глубины хватало вне окна'], windows)}
     ${checks.length ? table('Проверка предложенных проходов по поздним промерам', ['Рейс', 'Участок и дата', 'Нужно, см', 'Было, см', 'По глубине'], checks) : ''}
     <ul>${evidence}</ul>`;
@@ -185,18 +219,39 @@ function status(message, error = false) {
   element.toggleAttribute('data-error', error);
 }
 
+function syncDemoOptions(options) {
+  byId('demo-options').hidden = !options;
+  if (!options) return;
+  const slider = byId('lightering-kg');
+  slider.max = options.lightering_max_kg;
+  slider.value = options.lightering_kg;
+  byId('lightering-value').value = tonnes(options.lightering_kg);
+  byId('lightering-max').textContent = tonnes(options.lightering_max_kg);
+  byId('allow-air').checked = options.allow_air;
+}
+
 async function fetchReport() {
   currentRequest?.abort();
   const controller = new AbortController();
   currentRequest = controller;
   const endpoint = input ? 'solve' : 'demo';
-  const policy = byId('policy').value;
+  const demo = byId('demo-options');
+  const params = new URLSearchParams({policy: byId('policy').value});
+  if (!input) {
+    params.set('compare', 'true');
+    if (!demo.hidden) {
+      params.set('allow_air', String(byId('allow-air').checked));
+      params.set('lightering_kg', byId('lightering-kg').value);
+    }
+  }
   report = null;
+  demo.disabled = true;
+  byId('recalculate').disabled = true;
   byId('download-report').disabled = true;
   byId('planning-results').hidden = true;
   status('Выполняем расчёт…');
   try {
-    const response = await fetch(`/api/planning/${endpoint}?policy=${encodeURIComponent(policy)}`, {
+    const response = await fetch(`/api/planning/${endpoint}?${params}`, {
       signal: controller.signal,
       ...(input ? {method: 'POST', headers: {'Content-Type': 'application/json'}, body: JSON.stringify(input)} : {})
     });
@@ -208,9 +263,16 @@ async function fetchReport() {
       throw new Error(details || `HTTP ${response.status}`);
     }
     if (controller.signal.aborted) return;
+    syncDemoOptions(data.demo_options);
     renderSummary(data);
+    renderWalkthrough(data);
     renderShipments(data);
+    renderComparisonChart(data, policy => {
+      byId('policy').value = policy;
+      fetchReport();
+    });
     renderComparison(data);
+    renderForecastChart(data);
     renderForecast(data);
     renderTrips(data);
     renderValidation(data);
@@ -220,6 +282,11 @@ async function fetchReport() {
     status('Расчёт готов.');
   } catch (error) {
     if (!controller.signal.aborted) status(`Не удалось выполнить расчёт: ${error.message}`, true);
+  } finally {
+    if (!controller.signal.aborted) {
+      demo.disabled = false;
+      byId('recalculate').disabled = false;
+    }
   }
 }
 
@@ -228,9 +295,21 @@ byId('planning-controls').addEventListener('submit', event => {
   fetchReport();
 });
 byId('policy').addEventListener('change', fetchReport);
+byId('walkthrough-shipment').addEventListener('change', () => {
+  if (report) renderWalkthrough(report);
+});
+byId('lightering-kg').addEventListener('input', () => {
+  byId('lightering-value').value = tonnes(byId('lightering-kg').valueAsNumber);
+  status('Объём перевалки изменён. Нажмите «Пересчитать».');
+});
+byId('allow-air').addEventListener('change', () => {
+  status('Доступность авиации изменена. Нажмите «Пересчитать».');
+});
 byId('reset-demo').addEventListener('click', () => {
   input = null;
   byId('plan-file').value = '';
+  byId('policy').value = 'base';
+  byId('demo-options').hidden = true;
   fetchReport();
 });
 byId('plan-file').addEventListener('change', async event => {
@@ -240,6 +319,7 @@ byId('plan-file').addEventListener('change', async event => {
   currentRequest?.abort();
   byId('planning-results').hidden = true;
   byId('download-report').disabled = true;
+  byId('demo-options').hidden = true;
   try {
     if (file.size > 2_000_000) throw new Error('файл больше 2 МБ');
     const parsed = JSON.parse(await file.text());
@@ -250,6 +330,7 @@ byId('plan-file').addEventListener('change', async event => {
   } catch (error) {
     if (control.files[0] !== file) return;
     input = null;
+    byId('recalculate').disabled = false;
     status(`Не удалось загрузить план: ${error.message}`, true);
   }
 });

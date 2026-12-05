@@ -3,6 +3,6 @@
   "private": true,
   "scripts": {
     "dev": "python app.py",
-    "check": "node --check web/app.js && node --check web/planning.js && python -m unittest discover -s tests -v"
+    "check": "node --check web/app.js && node --check web/planning.js && node --check web/planning-charts.js && python -m unittest discover -s tests -v"
   }
 }

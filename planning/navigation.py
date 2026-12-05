@@ -69,7 +69,14 @@ def load_limit(trip: Trip, forecast: dict, plan: PlanningInput, policy: Policy) 
             passage.reach, passage.on, passage.clearance_cm, forecast, plan.restrictions, policy, plan.published_windows,
         )
         notes.append(note)
-        if allowed is None or allowed < passage.empty_draft_cm:
+        if allowed is None:
+            capacity = 0
+            continue
+        if allowed < passage.empty_draft_cm:
+            notes[-1] += (
+                f" Допустимая осадка {max(0, allowed):g} см; "
+                f"даже порожнему судну нужно {passage.empty_draft_cm} см."
+            )
             capacity = 0
             continue
         if allowed < passage.full_draft_cm:

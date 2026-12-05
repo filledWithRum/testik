@@ -69,6 +69,7 @@ def predict_water(model: dict, issue: date, history: dict[str, dict[date, float]
                 "lower_cm": round(lower, 1),
                 "value_cm": round(point, 1),
                 "upper_cm": round(upper, 1),
+                "method": forecast["selected"],
             }
     return days
 

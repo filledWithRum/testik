@@ -1,4 +1,4 @@
-from fastapi import APIRouter, HTTPException
+from fastapi import APIRouter, HTTPException, Query
 
 from planning.files import MODEL_PATH, read_json
 from planning.navigation import build_forecast
@@ -29,9 +29,14 @@ def scenario():
 
 
 @router.get("/demo")
-def demo(policy: Policy = "base"):
+def demo(
+    policy: Policy = "base",
+    allow_air: bool = True,
+    lightering_kg: int | None = Query(default=None, ge=0),
+    compare: bool = False,
+):
     try:
-        return run_demo(model(), policy)
+        return run_demo(model(), policy, allow_air=allow_air, lightering_kg=lightering_kg, compare=compare)
     except OptimizationError as error:
         raise HTTPException(503, str(error)) from error
 

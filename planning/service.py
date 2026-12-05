@@ -96,11 +96,14 @@ def explain(shipment: Shipment, trip: Trip, deadline: date, checked: dict) -> li
     return reasons
 
 
-def plan_delivery(model: dict, plan: PlanningInput, policy: Policy) -> dict:
+def plan_delivery(model: dict, plan: PlanningInput, policy: Policy, *, allow_air: bool = True) -> dict:
     forecast = build_forecast(model, plan)
     checks = {}
     for trip in plan.trips:
-        capacity, notes = load_limit(trip, forecast, plan, policy)
+        if trip.mode == "air" and not allow_air:
+            capacity, notes = 0, ["Резервная авиация отключена в сценарии."]
+        else:
+            capacity, notes = load_limit(trip, forecast, plan, policy)
         checks[trip.id] = {"id": trip.id, "label": trip.label, "limit_kg": capacity, "notes": notes}
     fixed = fixed_deliveries(plan)
     need_dates = {

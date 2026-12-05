@@ -56,21 +56,27 @@ def reference_deliveries(plan: PlanningInput, rows: list[dict]) -> list[Delivery
 
 
 def score_replay(forecast: dict, observations: list[dict]) -> dict:
-    rows = []
-    errors = {series: [] for series in WATER_SERIES}
-    for observed in observations:
-        predictions = forecast["water"].get(observed["date"].isoformat())
-        if predictions is None:
-            continue
-        rows.append(observed)
-        for series in WATER_SERIES:
-            if observed[series] is not None and series in predictions:
-                errors[series].append(abs(observed[series] - predictions[series]["value_cm"]))
-    return {
-        "observations": rows,
-        "mae_cm": {series: {"n": len(values), "mae": round(mean(values), 1) if values else None}
-                   for series, values in errors.items()},
-    }
+    water = forecast["water"]
+    rows = [row for row in observations if row["date"].isoformat() in water]
+    scores = {}
+    for series in WATER_SERIES:
+        pairs = [
+            (row[series], water[row["date"].isoformat()][series])
+            for row in rows if row[series] is not None and series in water[row["date"].isoformat()]
+        ]
+        errors = [prediction["value_cm"] - fact for fact, prediction in pairs]
+        last = forecast["observed_today"][series]
+        scores[series] = {
+            "n": len(pairs),
+            "mae": round(mean(map(abs, errors)), 1) if pairs else None,
+            "bias": round(mean(errors), 1) if pairs else None,
+            "last_measurement_mae": (
+                round(mean(abs(last - fact) for fact, _ in pairs), 1) if pairs and last is not None else None
+            ),
+            "covered_days": sum(prediction["lower_cm"] <= fact <= prediction["upper_cm"]
+                                for fact, prediction in pairs),
+        }
+    return {"observations": rows, "mae_cm": scores}
 
 
 def check_water_recommendations(result: dict, plan: PlanningInput, observations: list[dict]) -> list[dict]:
@@ -111,11 +117,34 @@ def check_windows(result: dict, observed: list[dict]) -> dict:
     return checks
 
 
-def run_demo(model: dict, policy: Policy) -> dict:
+def run_demo(
+    model: dict, policy: Policy, *, allow_air: bool = True,
+    lightering_kg: int | None = None, compare: bool = False,
+) -> dict:
     case = read_json(CASE_FILE)
     observations = water_rows()
     plan = demo_inputs(case, observations)
-    result = plan_delivery(model, plan, policy)
+    lightering = next(row for row in plan.handling if row.id == "severny-22")
+    maximum = lightering.capacity_kg
+    available = maximum if lightering_kg is None else min(maximum, max(0, lightering_kg))
+    if available != maximum:
+        plan = plan.model_copy(update={"handling": [
+            row.model_copy(update={"capacity_kg": available}) if row.id == lightering.id else row
+            for row in plan.handling
+        ]})
+
+    result = plan_delivery(model, plan, policy, allow_air=allow_air)
+    result["demo_options"] = {
+        "allow_air": allow_air,
+        "lightering_kg": available,
+        "lightering_max_kg": maximum,
+    }
+    if compare:
+        alternative: Policy = "cautious" if policy == "base" else "base"
+        result["comparison"] = {
+            policy: result["proposed"],
+            alternative: plan_delivery(model, plan, alternative, allow_air=allow_air)["proposed"],
+        }
     forecast_check = score_replay(result["forecast"], observations)
     result["retrospective"] = {
         "reference": summarize(plan, reference_deliveries(plan, case["reference"])),
