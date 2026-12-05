@@ -1,0 +1,70 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#102f45">
+  <title>Северный завоз — корректировка плана</title>
+  <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/planning.css">
+  <script defer src="/planning.js"></script>
+</head>
+<body class="planning-page">
+  <header class="planning-top">
+    <a class="planning-brand" href="/"><img src="/assets/compass.svg" width="36" height="36" alt=""> Северный завоз</a>
+    <nav aria-label="Разделы"><a href="/">Карта</a><a href="/planning.html" aria-current="page">Корректировка</a></nav>
+  </header>
+  <main class="planning-main">
+    <div class="planning-heading">
+      <div class="eyebrow">Навигация 2026 · нижняя Яна</div>
+      <h1>Корректировка плана завоза</h1>
+      <p>Проверьте, какие партии под угрозой, и сравните исходный график с предложенными рейсами.</p>
+    </div>
+    <form class="planning-controls" id="planning-controls">
+      <label for="policy">Сценарий глубин и льда
+        <select id="policy">
+          <option value="base">Базовый · точечный прогноз</option>
+          <option value="cautious">Осторожный · границы интервалов</option>
+        </select>
+      </label>
+      <button class="button plan-primary" type="submit" id="recalculate">Рассчитать</button>
+      <button class="button" type="button" id="reset-demo">Вернуться к примеру</button>
+      <button class="button" type="button" id="download-report" disabled>Скачать расчёт</button>
+      <details class="planning-import">
+        <summary>Загрузить свой план</summary>
+        <div><label for="plan-file">Входные данные JSON</label><input id="plan-file" type="file" accept=".json,application/json">
+          <a href="/api/planning/scenario" download="yana-2026-input.json">Скачать пример</a> ·
+          <a href="/docs">Описание API</a>
+        </div>
+      </details>
+    </form>
+    <p id="planning-status" class="planning-status" role="status" aria-live="polite">Загружаем расчёт…</p>
+    <div id="planning-results" hidden>
+      <div id="planning-summary"></div>
+      <section class="planning-panel" aria-labelledby="shipments-title">
+        <h2 id="shipments-title">Партии и рекомендации</h2>
+        <div id="shipment-results"></div>
+      </section>
+      <section class="planning-panel" aria-labelledby="comparison-title">
+        <h2 id="comparison-title">Сравнение вариантов</h2>
+        <div id="plan-comparison"></div>
+      </section>
+      <section class="planning-panel" aria-labelledby="forecast-title">
+        <h2 id="forecast-title">Прогноз навигации</h2>
+        <div id="forecast-results"></div>
+      </section>
+      <section class="planning-panel" aria-labelledby="checks-title">
+        <h2 id="checks-title">Проверка рейсов и обоснование расходов</h2>
+        <div id="trip-results"></div>
+      </section>
+      <section class="planning-panel" aria-labelledby="validation-title">
+        <h2 id="validation-title">Проверка прогноза и источники</h2>
+        <div id="validation-results"></div>
+        <details><summary>Качество на отложенных данных</summary><div id="model-results"></div></details>
+      </section>
+    </div>
+    <footer class="planning-footer">Исследовательский прототип · <a href="/">Карта связей Якутии</a> · <a href="/docs">API</a></footer>
+  </main>
+</body>
+</html>

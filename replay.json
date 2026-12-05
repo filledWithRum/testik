@@ -1,0 +1,1547 @@
+{
+  "base": {
+    "schema_version": 1,
+    "name": "Нижняя Яна — Усть-Куйга",
+    "data_status": "synthetic",
+    "policy": "base",
+    "forecast": {
+      "as_of": "2026-09-20",
+      "observed_today": {
+        "stage_cm": 472,
+        "kuyga_severny_cm": 160,
+        "severny_nizhneyansk_cm": 175
+      },
+      "water": {
+        "2026-09-21": {
+          "stage_cm": {
+            "lower_cm": 433.6,
+            "value_cm": 468.8,
+            "upper_cm": 499.7
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 139.0,
+            "value_cm": 160.0,
+            "upper_cm": 161.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 154.0,
+            "value_cm": 175.0,
+            "upper_cm": 185.0
+          }
+        },
+        "2026-09-22": {
+          "stage_cm": {
+            "lower_cm": 381.6,
+            "value_cm": 467.8,
+            "upper_cm": 490.3
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 119.7,
+            "value_cm": 171.3,
+            "upper_cm": 181.3
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 133.0,
+            "value_cm": 175.0,
+            "upper_cm": 187.0
+          }
+        },
+        "2026-09-23": {
+          "stage_cm": {
+            "lower_cm": 328.7,
+            "value_cm": 466.5,
+            "upper_cm": 530.8
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 112.1,
+            "value_cm": 173.8,
+            "upper_cm": 192.2
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 125.0,
+            "value_cm": 175.0,
+            "upper_cm": 184.0
+          }
+        },
+        "2026-09-24": {
+          "stage_cm": {
+            "lower_cm": 289.1,
+            "value_cm": 466.2,
+            "upper_cm": 507.0
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 95.1,
+            "value_cm": 164.1,
+            "upper_cm": 209.7
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 111.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-25": {
+          "stage_cm": {
+            "lower_cm": 308.8,
+            "value_cm": 467.5,
+            "upper_cm": 502.9
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 71.9,
+            "value_cm": 162.3,
+            "upper_cm": 207.5
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 100.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-26": {
+          "stage_cm": {
+            "lower_cm": 279.9,
+            "value_cm": 469.2,
+            "upper_cm": 469.2
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 198.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 95.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-27": {
+          "stage_cm": {
+            "lower_cm": 216.8,
+            "value_cm": 472.4,
+            "upper_cm": 472.4
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 170.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 81.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-28": {
+          "stage_cm": {
+            "lower_cm": 194.1,
+            "value_cm": 476.9,
+            "upper_cm": 476.9
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 160.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 75.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-29": {
+          "stage_cm": {
+            "lower_cm": 168.9,
+            "value_cm": 480.9,
+            "upper_cm": 480.9
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 160.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 75.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-30": {
+          "stage_cm": {
+            "lower_cm": 198.7,
+            "value_cm": 472.0,
+            "upper_cm": 472.0
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 64.2,
+            "value_cm": 164.2,
+            "upper_cm": 164.2
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 75.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        }
+      },
+      "ice": {
+        "spring_drift": {
+          "issued_on": "2026-05-15",
+          "earliest": "2026-05-25",
+          "estimate": "2026-05-31",
+          "latest": "2026-06-06"
+        },
+        "ice_free": {
+          "issued_on": "2026-05-15",
+          "earliest": "2026-06-01",
+          "estimate": "2026-06-03",
+          "latest": "2026-06-06"
+        },
+        "first_ice": {
+          "issued_on": "2026-09-10",
+          "earliest": "2026-09-29",
+          "estimate": "2026-10-01",
+          "latest": "2026-10-04"
+        },
+        "freeze_up": {
+          "issued_on": "2026-09-10",
+          "earliest": "2026-10-02",
+          "estimate": "2026-10-06",
+          "latest": "2026-10-09"
+        }
+      }
+    },
+    "windows": {
+      "draft_cm": 120,
+      "clearance_cm": 20,
+      "reaches": {
+        "kuyga_severny_cm": [
+          {
+            "from": "2026-09-20",
+            "to": "2026-09-30"
+          }
+        ],
+        "severny_nizhneyansk_cm": [
+          {
+            "from": "2026-09-20",
+            "to": "2026-09-30"
+          }
+        ]
+      }
+    },
+    "trip_checks": [
+      {
+        "id": "original-barge",
+        "label": "Исходный рейс крупного судна",
+        "limit_kg": 0,
+        "notes": [
+          "Северный — Нижнеянск, 26.09: глубина 175 см, запас 20 см.",
+          "Усть-Куйга — Северный, 27.09: глубина 160 см, запас 20 см.",
+          "Допустимая загрузка по всем участкам: 0 т из 40 т."
+        ]
+      },
+      {
+        "id": "small-barge",
+        "label": "Мелкосидящая баржа, прямой рейс",
+        "limit_kg": 17000,
+        "notes": [
+          "Северный — Нижнеянск, 21.09: глубина 175 см, запас 20 см.",
+          "Усть-Куйга — Северный, 22.09: глубина 171.3 см, запас 20 см.",
+          "Допустимая загрузка по всем участкам: 17 т из 17 т."
+        ]
+      },
+      {
+        "id": "lightering",
+        "label": "Лихтеровка у Северного",
+        "limit_kg": 12000,
+        "notes": [
+          "Северный — Нижнеянск, 21.09: глубина 175 см, запас 20 см.",
+          "Усть-Куйга — Северный, 22.09: глубина 171.3 см, запас 20 см.",
+          "Допустимая загрузка по всем участкам: 12 т из 12 т."
+        ]
+      },
+      {
+        "id": "air-a",
+        "label": "Резервный авиарейс А",
+        "limit_kg": 6000,
+        "notes": []
+      },
+      {
+        "id": "air-b",
+        "label": "Резервный авиарейс Б",
+        "limit_kg": 5000,
+        "notes": []
+      },
+      {
+        "id": "winter-reserve",
+        "label": "Зимний рейс из резервного склада",
+        "limit_kg": 33000,
+        "notes": []
+      }
+    ],
+    "trips": [
+      {
+        "id": "small-barge",
+        "label": "Мелкосидящая баржа, прямой рейс",
+        "vehicles": [
+          "Баржа Б-1",
+          "Буксир Т-1"
+        ],
+        "mass_kg": 17000,
+        "departs_on": "2026-09-20",
+        "arrives_on": "2026-09-23",
+        "cost_rub": 583000,
+        "tariff": {
+          "fixed_rub": 175000,
+          "per_kg_rub": 24,
+          "source": "Синтетическое допущение для рейса Нижнеянск → Усть-Куйга",
+          "effective_from": "2026-09-20",
+          "services": [
+            "фрахт",
+            "буксир",
+            "погрузка и выгрузка"
+          ]
+        },
+        "transfer_at": []
+      },
+      {
+        "id": "lightering",
+        "label": "Лихтеровка у Северного",
+        "vehicles": [
+          "Баржа Б-2",
+          "Лихтер Л-1"
+        ],
+        "mass_kg": 7000,
+        "departs_on": "2026-09-20",
+        "arrives_on": "2026-09-23",
+        "cost_rub": 477000,
+        "tariff": {
+          "fixed_rub": 225000,
+          "per_kg_rub": 36,
+          "source": "Синтетическое допущение Нижнеянск → Северный → Усть-Куйга",
+          "effective_from": "2026-09-20",
+          "services": [
+            "два водных плеча",
+            "лихтеровка",
+            "временное хранение",
+            "выгрузка"
+          ]
+        },
+        "transfer_at": [
+          "Северный: перевалка на малую баржу"
+        ]
+      },
+      {
+        "id": "air-a",
+        "label": "Резервный авиарейс А",
+        "vehicles": [
+          "Воздушный слот А"
+        ],
+        "mass_kg": 2000,
+        "departs_on": "2026-09-24",
+        "arrives_on": "2026-09-24",
+        "cost_rub": 680000,
+        "tariff": {
+          "fixed_rub": 60000,
+          "per_kg_rub": 310,
+          "source": "Синтетические полные расходы Якутск → Усть-Куйга; не договорная ставка",
+          "effective_from": "2026-09-20",
+          "services": [
+            "авиаперевозка",
+            "терминальная обработка",
+            "подвоз и замещение"
+          ]
+        },
+        "transfer_at": []
+      },
+      {
+        "id": "winter-reserve",
+        "label": "Зимний рейс из резервного склада",
+        "vehicles": [
+          "Автоколонна З-1"
+        ],
+        "mass_kg": 18000,
+        "departs_on": "2027-01-14",
+        "arrives_on": "2027-01-16",
+        "cost_rub": 858000,
+        "tariff": {
+          "fixed_rub": 210000,
+          "per_kg_rub": 36,
+          "source": "Синтетическое допущение Батагай → Усть-Куйга",
+          "effective_from": "2026-09-20",
+          "services": [
+            "резервирование",
+            "хранение до открытия",
+            "зимняя перевозка",
+            "выгрузка"
+          ]
+        },
+        "transfer_at": []
+      }
+    ],
+    "shipments": [
+      {
+        "id": "food",
+        "label": "Продовольствие",
+        "destination": "ust_kuyga",
+        "cargo_type": "food",
+        "priority": 1,
+        "due_on": "2026-09-29",
+        "need_by": "2026-09-27",
+        "mass_kg": 11000,
+        "delivered_kg": 0,
+        "fixed_arrivals": [],
+        "at_risk_kg": 11000,
+        "still_at_risk_kg": 0,
+        "unassigned_kg": 0,
+        "approved_trips": [
+          {
+            "id": "original-barge",
+            "requested_kg": 11000,
+            "feasible_kg": 0
+          }
+        ],
+        "recommendations": [
+          {
+            "trip_id": "small-barge",
+            "label": "Мелкосидящая баржа, прямой рейс",
+            "mode": "water",
+            "origin": "nizhneyansk",
+            "mass_kg": 9000,
+            "departs_on": "2026-09-20",
+            "arrives_on": "2026-09-23",
+            "reasons": [
+              "Успевает к дате потребности 27.09.2026.",
+              "Северный — Нижнеянск, 21.09: глубина 175 см, запас 20 см.",
+              "Усть-Куйга — Северный, 22.09: глубина 171.3 см, запас 20 см.",
+              "Допустимая загрузка по всем участкам: 17 т из 17 т.",
+              "Ранний рейс мелкосидящего состава с резервом места разгрузки."
+            ]
+          },
+          {
+            "trip_id": "air-a",
+            "label": "Резервный авиарейс А",
+            "mode": "air",
+            "origin": "yakutsk",
+            "mass_kg": 2000,
+            "departs_on": "2026-09-24",
+            "arrives_on": "2026-09-24",
+            "reasons": [
+              "Успевает к дате потребности 27.09.2026.",
+              "Учебный слот для замещения продовольствия со склада в Якутске.",
+              "Замещающая партия из согласованного резерва; исходный груз остаётся на складе."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "equipment",
+        "label": "Оборудование по муниципальной заявке",
+        "destination": "ust_kuyga",
+        "cargo_type": "equipment",
+        "priority": 2,
+        "due_on": "2026-09-29",
+        "need_by": "2026-09-29",
+        "mass_kg": 18000,
+        "delivered_kg": 2000,
+        "fixed_arrivals": [
+          {
+            "mass_kg": 1000,
+            "arrives_on": "2026-09-23"
+          }
+        ],
+        "at_risk_kg": 15000,
+        "still_at_risk_kg": 0,
+        "unassigned_kg": 0,
+        "approved_trips": [
+          {
+            "id": "original-barge",
+            "requested_kg": 15000,
+            "feasible_kg": 0
+          }
+        ],
+        "recommendations": [
+          {
+            "trip_id": "lightering",
+            "label": "Лихтеровка у Северного",
+            "mode": "water",
+            "origin": "nizhneyansk",
+            "mass_kg": 7000,
+            "departs_on": "2026-09-20",
+            "arrives_on": "2026-09-23",
+            "reasons": [
+              "Успевает к дате потребности 29.09.2026.",
+              "Северный — Нижнеянск, 21.09: глубина 175 см, запас 20 см.",
+              "Усть-Куйга — Северный, 22.09: глубина 171.3 см, запас 20 см.",
+              "Допустимая загрузка по всем участкам: 12 т из 12 т.",
+              "На финальном участке применяется меньшая осадка лихтера. Площадка и техника заданы учебно.",
+              "Операции: Северный: перевалка на малую баржу."
+            ]
+          },
+          {
+            "trip_id": "small-barge",
+            "label": "Мелкосидящая баржа, прямой рейс",
+            "mode": "water",
+            "origin": "nizhneyansk",
+            "mass_kg": 8000,
+            "departs_on": "2026-09-20",
+            "arrives_on": "2026-09-23",
+            "reasons": [
+              "Успевает к дате потребности 29.09.2026.",
+              "Северный — Нижнеянск, 21.09: глубина 175 см, запас 20 см.",
+              "Усть-Куйга — Северный, 22.09: глубина 171.3 см, запас 20 см.",
+              "Допустимая загрузка по всем участкам: 17 т из 17 т.",
+              "Ранний рейс мелкосидящего состава с резервом места разгрузки."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "construction",
+        "label": "Коммерческие стройматериалы",
+        "destination": "ust_kuyga",
+        "cargo_type": "construction",
+        "priority": 3,
+        "due_on": "2027-01-20",
+        "need_by": "2027-01-20",
+        "mass_kg": 18000,
+        "delivered_kg": 0,
+        "fixed_arrivals": [],
+        "at_risk_kg": 0,
+        "still_at_risk_kg": 0,
+        "unassigned_kg": 0,
+        "approved_trips": [
+          {
+            "id": "winter-reserve",
+            "requested_kg": 18000,
+            "feasible_kg": 18000
+          }
+        ],
+        "recommendations": [
+          {
+            "trip_id": "winter-reserve",
+            "label": "Зимний рейс из резервного склада",
+            "mode": "winter",
+            "origin": "batagay",
+            "mass_kg": 18000,
+            "departs_on": "2027-01-14",
+            "arrives_on": "2027-01-16",
+            "reasons": [
+              "Успевает к дате потребности 20.01.2027.",
+              "Обратный рейс, фактическое открытие зимника и складской резерв моделируются условно.",
+              "Замещающая партия из согласованного резерва; исходный груз остаётся на складе."
+            ]
+          }
+        ]
+      }
+    ],
+    "approved": {
+      "to_deliver_kg": 45000,
+      "delivered_kg": 19000,
+      "on_time_kg": 19000,
+      "late_kg": 0,
+      "unassigned_kg": 26000,
+      "on_time_percent": 42.2,
+      "max_delay_days": 0,
+      "air_kg": 0,
+      "cost_rub": 858000,
+      "stocks": [
+        {
+          "destination": "ust_kuyga",
+          "cargo_type": "food",
+          "first_shortage_on": "2026-09-27",
+          "days_short": 22,
+          "shortage_kg": 11000,
+          "balance_at_end_kg": 0,
+          "until": "2026-10-18"
+        }
+      ]
+    },
+    "proposed": {
+      "to_deliver_kg": 45000,
+      "delivered_kg": 45000,
+      "on_time_kg": 45000,
+      "late_kg": 0,
+      "unassigned_kg": 0,
+      "on_time_percent": 100.0,
+      "max_delay_days": 0,
+      "air_kg": 2000,
+      "cost_rub": 2598000,
+      "stocks": [
+        {
+          "destination": "ust_kuyga",
+          "cargo_type": "food",
+          "first_shortage_on": null,
+          "days_short": 0,
+          "shortage_kg": 0,
+          "balance_at_end_kg": 0,
+          "until": "2026-10-18"
+        }
+      ]
+    },
+    "retrospective": {
+      "reference": {
+        "to_deliver_kg": 45000,
+        "delivered_kg": 45000,
+        "on_time_kg": 19000,
+        "late_kg": 26000,
+        "unassigned_kg": 0,
+        "on_time_percent": 42.2,
+        "max_delay_days": 109,
+        "air_kg": 11000,
+        "cost_rub": 5248000,
+        "stocks": [
+          {
+            "destination": "ust_kuyga",
+            "cargo_type": "food",
+            "first_shortage_on": "2026-09-27",
+            "days_short": 18,
+            "shortage_kg": 9000,
+            "balance_at_end_kg": 9000,
+            "until": "2026-10-18"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "date": "2026-09-20",
+          "text": "Радиобюллетень: уровень Усть-Куйги 472 см над нулём поста; глубины Куйгинского и Ледяного перекатов 160 и 175 см соответственно.",
+          "url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-20-09-2026"
+        },
+        {
+          "date": "2026-09-25",
+          "text": "Введено ограничение по осадке на участке Усть-Куйга — Северный; 30 сентября закрыта судоходная обстановка до Нижнеянска.",
+          "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/"
+        },
+        {
+          "date": "2026-10-15",
+          "text": "13 и 15 октября в Усть-Куйгу двумя авиарейсами доставлено 11 т продовольствия. Разбивка массы, аэропорт отправления и договорная цена не опубликованы.",
+          "url": "https://ysia.ru/v-yakutii-podveli-itogi-navigatsii-2026-goda-i-opredelili-zadachi-po-zimnemu-zavozu-gruzov/"
+        }
+      ],
+      "forecast_check": {
+        "observations": [
+          {
+            "date": "2026-09-21",
+            "stage_cm": 463,
+            "kuyga_severny_cm": 160,
+            "severny_nizhneyansk_cm": 175,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-21-09-2026"
+          },
+          {
+            "date": "2026-09-22",
+            "stage_cm": 453,
+            "kuyga_severny_cm": 160,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-22-09-2026"
+          },
+          {
+            "date": "2026-09-23",
+            "stage_cm": 446,
+            "kuyga_severny_cm": 155,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-23-09-2026"
+          },
+          {
+            "date": "2026-09-24",
+            "stage_cm": 437,
+            "kuyga_severny_cm": 135,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-24-09-2026"
+          },
+          {
+            "date": "2026-09-25",
+            "stage_cm": 430,
+            "kuyga_severny_cm": 105,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-25-09-2026"
+          },
+          {
+            "date": "2026-09-26",
+            "stage_cm": 427,
+            "kuyga_severny_cm": 105,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-26-09-2026"
+          },
+          {
+            "date": "2026-09-27",
+            "stage_cm": 423,
+            "kuyga_severny_cm": 105,
+            "severny_nizhneyansk_cm": 140,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-27-09-2026"
+          },
+          {
+            "date": "2026-09-28",
+            "stage_cm": 418,
+            "kuyga_severny_cm": 100,
+            "severny_nizhneyansk_cm": 125,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-28-09-2026"
+          },
+          {
+            "date": "2026-09-29",
+            "stage_cm": 415,
+            "kuyga_severny_cm": 95,
+            "severny_nizhneyansk_cm": 115,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-29-09-2026"
+          },
+          {
+            "date": "2026-09-30",
+            "stage_cm": 412,
+            "kuyga_severny_cm": 90,
+            "severny_nizhneyansk_cm": 100,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-30-09-2026"
+          }
+        ],
+        "mae_cm": {
+          "stage_cm": {
+            "n": 10,
+            "mae": 38.4
+          },
+          "kuyga_severny_cm": {
+            "n": 10,
+            "mae": 42.6
+          },
+          "severny_nizhneyansk_cm": {
+            "n": 10,
+            "mae": 24.5
+          }
+        }
+      },
+      "window_check": {
+        "kuyga_severny_cm": {
+          "checked_days": 10,
+          "false_open_days": 7,
+          "missed_depth_days": 0
+        },
+        "severny_nizhneyansk_cm": {
+          "checked_days": 10,
+          "false_open_days": 3,
+          "missed_depth_days": 0
+        }
+      },
+      "proposed_crossings": [
+        {
+          "trip_id": "small-barge",
+          "on": "2026-09-21",
+          "reach": "severny_nizhneyansk_cm",
+          "needed_cm": 160.0,
+          "observed_cm": 175,
+          "depth_check": true
+        },
+        {
+          "trip_id": "small-barge",
+          "on": "2026-09-22",
+          "reach": "kuyga_severny_cm",
+          "needed_cm": 160.0,
+          "observed_cm": 160,
+          "depth_check": true
+        },
+        {
+          "trip_id": "lightering",
+          "on": "2026-09-21",
+          "reach": "severny_nizhneyansk_cm",
+          "needed_cm": 146.25,
+          "observed_cm": 175,
+          "depth_check": true
+        },
+        {
+          "trip_id": "lightering",
+          "on": "2026-09-22",
+          "reach": "kuyga_severny_cm",
+          "needed_cm": 114.5,
+          "observed_cm": 160,
+          "depth_check": true
+        }
+      ]
+    }
+  },
+  "cautious": {
+    "schema_version": 1,
+    "name": "Нижняя Яна — Усть-Куйга",
+    "data_status": "synthetic",
+    "policy": "cautious",
+    "forecast": {
+      "as_of": "2026-09-20",
+      "observed_today": {
+        "stage_cm": 472,
+        "kuyga_severny_cm": 160,
+        "severny_nizhneyansk_cm": 175
+      },
+      "water": {
+        "2026-09-21": {
+          "stage_cm": {
+            "lower_cm": 433.6,
+            "value_cm": 468.8,
+            "upper_cm": 499.7
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 139.0,
+            "value_cm": 160.0,
+            "upper_cm": 161.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 154.0,
+            "value_cm": 175.0,
+            "upper_cm": 185.0
+          }
+        },
+        "2026-09-22": {
+          "stage_cm": {
+            "lower_cm": 381.6,
+            "value_cm": 467.8,
+            "upper_cm": 490.3
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 119.7,
+            "value_cm": 171.3,
+            "upper_cm": 181.3
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 133.0,
+            "value_cm": 175.0,
+            "upper_cm": 187.0
+          }
+        },
+        "2026-09-23": {
+          "stage_cm": {
+            "lower_cm": 328.7,
+            "value_cm": 466.5,
+            "upper_cm": 530.8
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 112.1,
+            "value_cm": 173.8,
+            "upper_cm": 192.2
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 125.0,
+            "value_cm": 175.0,
+            "upper_cm": 184.0
+          }
+        },
+        "2026-09-24": {
+          "stage_cm": {
+            "lower_cm": 289.1,
+            "value_cm": 466.2,
+            "upper_cm": 507.0
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 95.1,
+            "value_cm": 164.1,
+            "upper_cm": 209.7
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 111.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-25": {
+          "stage_cm": {
+            "lower_cm": 308.8,
+            "value_cm": 467.5,
+            "upper_cm": 502.9
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 71.9,
+            "value_cm": 162.3,
+            "upper_cm": 207.5
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 100.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-26": {
+          "stage_cm": {
+            "lower_cm": 279.9,
+            "value_cm": 469.2,
+            "upper_cm": 469.2
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 198.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 95.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-27": {
+          "stage_cm": {
+            "lower_cm": 216.8,
+            "value_cm": 472.4,
+            "upper_cm": 472.4
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 170.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 81.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-28": {
+          "stage_cm": {
+            "lower_cm": 194.1,
+            "value_cm": 476.9,
+            "upper_cm": 476.9
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 160.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 75.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-29": {
+          "stage_cm": {
+            "lower_cm": 168.9,
+            "value_cm": 480.9,
+            "upper_cm": 480.9
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 60.0,
+            "value_cm": 160.0,
+            "upper_cm": 160.0
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 75.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        },
+        "2026-09-30": {
+          "stage_cm": {
+            "lower_cm": 198.7,
+            "value_cm": 472.0,
+            "upper_cm": 472.0
+          },
+          "kuyga_severny_cm": {
+            "lower_cm": 64.2,
+            "value_cm": 164.2,
+            "upper_cm": 164.2
+          },
+          "severny_nizhneyansk_cm": {
+            "lower_cm": 75.0,
+            "value_cm": 175.0,
+            "upper_cm": 175.0
+          }
+        }
+      },
+      "ice": {
+        "spring_drift": {
+          "issued_on": "2026-05-15",
+          "earliest": "2026-05-25",
+          "estimate": "2026-05-31",
+          "latest": "2026-06-06"
+        },
+        "ice_free": {
+          "issued_on": "2026-05-15",
+          "earliest": "2026-06-01",
+          "estimate": "2026-06-03",
+          "latest": "2026-06-06"
+        },
+        "first_ice": {
+          "issued_on": "2026-09-10",
+          "earliest": "2026-09-29",
+          "estimate": "2026-10-01",
+          "latest": "2026-10-04"
+        },
+        "freeze_up": {
+          "issued_on": "2026-09-10",
+          "earliest": "2026-10-02",
+          "estimate": "2026-10-06",
+          "latest": "2026-10-09"
+        }
+      }
+    },
+    "windows": {
+      "draft_cm": 120,
+      "clearance_cm": 20,
+      "reaches": {
+        "kuyga_severny_cm": [
+          {
+            "from": "2026-09-20",
+            "to": "2026-09-20"
+          }
+        ],
+        "severny_nizhneyansk_cm": [
+          {
+            "from": "2026-09-20",
+            "to": "2026-09-21"
+          }
+        ]
+      }
+    },
+    "trip_checks": [
+      {
+        "id": "original-barge",
+        "label": "Исходный рейс крупного судна",
+        "limit_kg": 0,
+        "notes": [
+          "Северный — Нижнеянск, 26.09: глубина 95 см, запас 20 см.",
+          "Усть-Куйга — Северный, 27.09: глубина 60 см, запас 20 см.",
+          "Допустимая загрузка по всем участкам: 0 т из 40 т."
+        ]
+      },
+      {
+        "id": "small-barge",
+        "label": "Мелкосидящая баржа, прямой рейс",
+        "limit_kg": 4543,
+        "notes": [
+          "Северный — Нижнеянск, 21.09: глубина 154 см, запас 20 см.",
+          "Усть-Куйга — Северный, 22.09: глубина 119.7 см, запас 20 см.",
+          "Допустимая загрузка по всем участкам: 4.543 т из 17 т."
+        ]
+      },
+      {
+        "id": "lightering",
+        "label": "Лихтеровка у Северного",
+        "limit_kg": 8485,
+        "notes": [
+          "Северный — Нижнеянск, 21.09: глубина 154 см, запас 20 см.",
+          "Усть-Куйга — Северный, 22.09: глубина 119.7 см, запас 20 см.",
+          "Допустимая загрузка по всем участкам: 8.485 т из 12 т."
+        ]
+      },
+      {
+        "id": "air-a",
+        "label": "Резервный авиарейс А",
+        "limit_kg": 6000,
+        "notes": []
+      },
+      {
+        "id": "air-b",
+        "label": "Резервный авиарейс Б",
+        "limit_kg": 5000,
+        "notes": []
+      },
+      {
+        "id": "winter-reserve",
+        "label": "Зимний рейс из резервного склада",
+        "limit_kg": 33000,
+        "notes": []
+      }
+    ],
+    "trips": [
+      {
+        "id": "small-barge",
+        "label": "Мелкосидящая баржа, прямой рейс",
+        "vehicles": [
+          "Баржа Б-1",
+          "Буксир Т-1"
+        ],
+        "mass_kg": 4543,
+        "departs_on": "2026-09-20",
+        "arrives_on": "2026-09-23",
+        "cost_rub": 284032,
+        "tariff": {
+          "fixed_rub": 175000,
+          "per_kg_rub": 24,
+          "source": "Синтетическое допущение для рейса Нижнеянск → Усть-Куйга",
+          "effective_from": "2026-09-20",
+          "services": [
+            "фрахт",
+            "буксир",
+            "погрузка и выгрузка"
+          ]
+        },
+        "transfer_at": []
+      },
+      {
+        "id": "lightering",
+        "label": "Лихтеровка у Северного",
+        "vehicles": [
+          "Баржа Б-2",
+          "Лихтер Л-1"
+        ],
+        "mass_kg": 8485,
+        "departs_on": "2026-09-20",
+        "arrives_on": "2026-09-23",
+        "cost_rub": 530460,
+        "tariff": {
+          "fixed_rub": 225000,
+          "per_kg_rub": 36,
+          "source": "Синтетическое допущение Нижнеянск → Северный → Усть-Куйга",
+          "effective_from": "2026-09-20",
+          "services": [
+            "два водных плеча",
+            "лихтеровка",
+            "временное хранение",
+            "выгрузка"
+          ]
+        },
+        "transfer_at": [
+          "Северный: перевалка на малую баржу"
+        ]
+      },
+      {
+        "id": "air-a",
+        "label": "Резервный авиарейс А",
+        "vehicles": [
+          "Воздушный слот А"
+        ],
+        "mass_kg": 6000,
+        "departs_on": "2026-09-24",
+        "arrives_on": "2026-09-24",
+        "cost_rub": 1920000,
+        "tariff": {
+          "fixed_rub": 60000,
+          "per_kg_rub": 310,
+          "source": "Синтетические полные расходы Якутск → Усть-Куйга; не договорная ставка",
+          "effective_from": "2026-09-20",
+          "services": [
+            "авиаперевозка",
+            "терминальная обработка",
+            "подвоз и замещение"
+          ]
+        },
+        "transfer_at": []
+      },
+      {
+        "id": "air-b",
+        "label": "Резервный авиарейс Б",
+        "vehicles": [
+          "Воздушный слот Б"
+        ],
+        "mass_kg": 5000,
+        "departs_on": "2026-09-25",
+        "arrives_on": "2026-09-25",
+        "cost_rub": 1640000,
+        "tariff": {
+          "fixed_rub": 65000,
+          "per_kg_rub": 315,
+          "source": "Синтетические полные расходы Якутск → Усть-Куйга; не договорная ставка",
+          "effective_from": "2026-09-20",
+          "services": [
+            "авиаперевозка",
+            "терминальная обработка",
+            "подвоз и замещение"
+          ]
+        },
+        "transfer_at": []
+      },
+      {
+        "id": "winter-reserve",
+        "label": "Зимний рейс из резервного склада",
+        "vehicles": [
+          "Автоколонна З-1"
+        ],
+        "mass_kg": 19972,
+        "departs_on": "2027-01-14",
+        "arrives_on": "2027-01-16",
+        "cost_rub": 928992,
+        "tariff": {
+          "fixed_rub": 210000,
+          "per_kg_rub": 36,
+          "source": "Синтетическое допущение Батагай → Усть-Куйга",
+          "effective_from": "2026-09-20",
+          "services": [
+            "резервирование",
+            "хранение до открытия",
+            "зимняя перевозка",
+            "выгрузка"
+          ]
+        },
+        "transfer_at": []
+      }
+    ],
+    "shipments": [
+      {
+        "id": "food",
+        "label": "Продовольствие",
+        "destination": "ust_kuyga",
+        "cargo_type": "food",
+        "priority": 1,
+        "due_on": "2026-09-29",
+        "need_by": "2026-09-27",
+        "mass_kg": 11000,
+        "delivered_kg": 0,
+        "fixed_arrivals": [],
+        "at_risk_kg": 11000,
+        "still_at_risk_kg": 0,
+        "unassigned_kg": 0,
+        "approved_trips": [
+          {
+            "id": "original-barge",
+            "requested_kg": 11000,
+            "feasible_kg": 0
+          }
+        ],
+        "recommendations": [
+          {
+            "trip_id": "air-a",
+            "label": "Резервный авиарейс А",
+            "mode": "air",
+            "origin": "yakutsk",
+            "mass_kg": 6000,
+            "departs_on": "2026-09-24",
+            "arrives_on": "2026-09-24",
+            "reasons": [
+              "Успевает к дате потребности 27.09.2026.",
+              "Учебный слот для замещения продовольствия со склада в Якутске.",
+              "Замещающая партия из согласованного резерва; исходный груз остаётся на складе."
+            ]
+          },
+          {
+            "trip_id": "air-b",
+            "label": "Резервный авиарейс Б",
+            "mode": "air",
+            "origin": "yakutsk",
+            "mass_kg": 5000,
+            "departs_on": "2026-09-25",
+            "arrives_on": "2026-09-25",
+            "reasons": [
+              "Успевает к дате потребности 27.09.2026.",
+              "Второй учебный слот. Несовместимые с авиацией партии исключены.",
+              "Замещающая партия из согласованного резерва; исходный груз остаётся на складе."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "equipment",
+        "label": "Оборудование по муниципальной заявке",
+        "destination": "ust_kuyga",
+        "cargo_type": "equipment",
+        "priority": 2,
+        "due_on": "2026-09-29",
+        "need_by": "2026-09-29",
+        "mass_kg": 18000,
+        "delivered_kg": 2000,
+        "fixed_arrivals": [
+          {
+            "mass_kg": 1000,
+            "arrives_on": "2026-09-23"
+          }
+        ],
+        "at_risk_kg": 15000,
+        "still_at_risk_kg": 1972,
+        "unassigned_kg": 0,
+        "approved_trips": [
+          {
+            "id": "original-barge",
+            "requested_kg": 15000,
+            "feasible_kg": 0
+          }
+        ],
+        "recommendations": [
+          {
+            "trip_id": "lightering",
+            "label": "Лихтеровка у Северного",
+            "mode": "water",
+            "origin": "nizhneyansk",
+            "mass_kg": 8485,
+            "departs_on": "2026-09-20",
+            "arrives_on": "2026-09-23",
+            "reasons": [
+              "Успевает к дате потребности 29.09.2026.",
+              "Северный — Нижнеянск, 21.09: глубина 154 см, запас 20 см.",
+              "Усть-Куйга — Северный, 22.09: глубина 119.7 см, запас 20 см.",
+              "Допустимая загрузка по всем участкам: 8.485 т из 12 т.",
+              "На финальном участке применяется меньшая осадка лихтера. Площадка и техника заданы учебно.",
+              "Операции: Северный: перевалка на малую баржу."
+            ]
+          },
+          {
+            "trip_id": "small-barge",
+            "label": "Мелкосидящая баржа, прямой рейс",
+            "mode": "water",
+            "origin": "nizhneyansk",
+            "mass_kg": 4543,
+            "departs_on": "2026-09-20",
+            "arrives_on": "2026-09-23",
+            "reasons": [
+              "Успевает к дате потребности 29.09.2026.",
+              "Северный — Нижнеянск, 21.09: глубина 154 см, запас 20 см.",
+              "Усть-Куйга — Северный, 22.09: глубина 119.7 см, запас 20 см.",
+              "Допустимая загрузка по всем участкам: 4.543 т из 17 т.",
+              "Ранний рейс мелкосидящего состава с резервом места разгрузки."
+            ]
+          },
+          {
+            "trip_id": "winter-reserve",
+            "label": "Зимний рейс из резервного склада",
+            "mode": "winter",
+            "origin": "batagay",
+            "mass_kg": 1972,
+            "departs_on": "2027-01-14",
+            "arrives_on": "2027-01-16",
+            "reasons": [
+              "Позднее даты потребности на 109 дн.; часть плана всё же исполнима.",
+              "Обратный рейс, фактическое открытие зимника и складской резерв моделируются условно.",
+              "Замещающая партия из согласованного резерва; исходный груз остаётся на складе."
+            ]
+          }
+        ]
+      },
+      {
+        "id": "construction",
+        "label": "Коммерческие стройматериалы",
+        "destination": "ust_kuyga",
+        "cargo_type": "construction",
+        "priority": 3,
+        "due_on": "2027-01-20",
+        "need_by": "2027-01-20",
+        "mass_kg": 18000,
+        "delivered_kg": 0,
+        "fixed_arrivals": [],
+        "at_risk_kg": 0,
+        "still_at_risk_kg": 0,
+        "unassigned_kg": 0,
+        "approved_trips": [
+          {
+            "id": "winter-reserve",
+            "requested_kg": 18000,
+            "feasible_kg": 18000
+          }
+        ],
+        "recommendations": [
+          {
+            "trip_id": "winter-reserve",
+            "label": "Зимний рейс из резервного склада",
+            "mode": "winter",
+            "origin": "batagay",
+            "mass_kg": 18000,
+            "departs_on": "2027-01-14",
+            "arrives_on": "2027-01-16",
+            "reasons": [
+              "Успевает к дате потребности 20.01.2027.",
+              "Обратный рейс, фактическое открытие зимника и складской резерв моделируются условно.",
+              "Замещающая партия из согласованного резерва; исходный груз остаётся на складе."
+            ]
+          }
+        ]
+      }
+    ],
+    "approved": {
+      "to_deliver_kg": 45000,
+      "delivered_kg": 19000,
+      "on_time_kg": 19000,
+      "late_kg": 0,
+      "unassigned_kg": 26000,
+      "on_time_percent": 42.2,
+      "max_delay_days": 0,
+      "air_kg": 0,
+      "cost_rub": 858000,
+      "stocks": [
+        {
+          "destination": "ust_kuyga",
+          "cargo_type": "food",
+          "first_shortage_on": "2026-09-27",
+          "days_short": 22,
+          "shortage_kg": 11000,
+          "balance_at_end_kg": 0,
+          "until": "2026-10-18"
+        }
+      ]
+    },
+    "proposed": {
+      "to_deliver_kg": 45000,
+      "delivered_kg": 45000,
+      "on_time_kg": 43028,
+      "late_kg": 1972,
+      "unassigned_kg": 0,
+      "on_time_percent": 95.6,
+      "max_delay_days": 109,
+      "air_kg": 11000,
+      "cost_rub": 5303484,
+      "stocks": [
+        {
+          "destination": "ust_kuyga",
+          "cargo_type": "food",
+          "first_shortage_on": null,
+          "days_short": 0,
+          "shortage_kg": 0,
+          "balance_at_end_kg": 0,
+          "until": "2026-10-18"
+        }
+      ]
+    },
+    "retrospective": {
+      "reference": {
+        "to_deliver_kg": 45000,
+        "delivered_kg": 45000,
+        "on_time_kg": 19000,
+        "late_kg": 26000,
+        "unassigned_kg": 0,
+        "on_time_percent": 42.2,
+        "max_delay_days": 109,
+        "air_kg": 11000,
+        "cost_rub": 5248000,
+        "stocks": [
+          {
+            "destination": "ust_kuyga",
+            "cargo_type": "food",
+            "first_shortage_on": "2026-09-27",
+            "days_short": 18,
+            "shortage_kg": 9000,
+            "balance_at_end_kg": 9000,
+            "until": "2026-10-18"
+          }
+        ]
+      },
+      "evidence": [
+        {
+          "date": "2026-09-20",
+          "text": "Радиобюллетень: уровень Усть-Куйги 472 см над нулём поста; глубины Куйгинского и Ледяного перекатов 160 и 175 см соответственно.",
+          "url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-20-09-2026"
+        },
+        {
+          "date": "2026-09-25",
+          "text": "Введено ограничение по осадке на участке Усть-Куйга — Северный; 30 сентября закрыта судоходная обстановка до Нижнеянска.",
+          "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/"
+        },
+        {
+          "date": "2026-10-15",
+          "text": "13 и 15 октября в Усть-Куйгу двумя авиарейсами доставлено 11 т продовольствия. Разбивка массы, аэропорт отправления и договорная цена не опубликованы.",
+          "url": "https://ysia.ru/v-yakutii-podveli-itogi-navigatsii-2026-goda-i-opredelili-zadachi-po-zimnemu-zavozu-gruzov/"
+        }
+      ],
+      "forecast_check": {
+        "observations": [
+          {
+            "date": "2026-09-21",
+            "stage_cm": 463,
+            "kuyga_severny_cm": 160,
+            "severny_nizhneyansk_cm": 175,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-21-09-2026"
+          },
+          {
+            "date": "2026-09-22",
+            "stage_cm": 453,
+            "kuyga_severny_cm": 160,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-22-09-2026"
+          },
+          {
+            "date": "2026-09-23",
+            "stage_cm": 446,
+            "kuyga_severny_cm": 155,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-23-09-2026"
+          },
+          {
+            "date": "2026-09-24",
+            "stage_cm": 437,
+            "kuyga_severny_cm": 135,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-24-09-2026"
+          },
+          {
+            "date": "2026-09-25",
+            "stage_cm": 430,
+            "kuyga_severny_cm": 105,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-25-09-2026"
+          },
+          {
+            "date": "2026-09-26",
+            "stage_cm": 427,
+            "kuyga_severny_cm": 105,
+            "severny_nizhneyansk_cm": 170,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-26-09-2026"
+          },
+          {
+            "date": "2026-09-27",
+            "stage_cm": 423,
+            "kuyga_severny_cm": 105,
+            "severny_nizhneyansk_cm": 140,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-27-09-2026"
+          },
+          {
+            "date": "2026-09-28",
+            "stage_cm": 418,
+            "kuyga_severny_cm": 100,
+            "severny_nizhneyansk_cm": 125,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-28-09-2026"
+          },
+          {
+            "date": "2026-09-29",
+            "stage_cm": 415,
+            "kuyga_severny_cm": 95,
+            "severny_nizhneyansk_cm": 115,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-29-09-2026"
+          },
+          {
+            "date": "2026-09-30",
+            "stage_cm": 412,
+            "kuyga_severny_cm": 90,
+            "severny_nizhneyansk_cm": 100,
+            "source_url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-30-09-2026"
+          }
+        ],
+        "mae_cm": {
+          "stage_cm": {
+            "n": 10,
+            "mae": 38.4
+          },
+          "kuyga_severny_cm": {
+            "n": 10,
+            "mae": 42.6
+          },
+          "severny_nizhneyansk_cm": {
+            "n": 10,
+            "mae": 24.5
+          }
+        }
+      },
+      "window_check": {
+        "kuyga_severny_cm": {
+          "checked_days": 10,
+          "false_open_days": 0,
+          "missed_depth_days": 3
+        },
+        "severny_nizhneyansk_cm": {
+          "checked_days": 10,
+          "false_open_days": 0,
+          "missed_depth_days": 6
+        }
+      },
+      "proposed_crossings": [
+        {
+          "trip_id": "small-barge",
+          "on": "2026-09-21",
+          "reach": "severny_nizhneyansk_cm",
+          "needed_cm": 119.7,
+          "observed_cm": 175,
+          "depth_check": true
+        },
+        {
+          "trip_id": "small-barge",
+          "on": "2026-09-22",
+          "reach": "kuyga_severny_cm",
+          "needed_cm": 119.7,
+          "observed_cm": 160,
+          "depth_check": true
+        },
+        {
+          "trip_id": "lightering",
+          "on": "2026-09-21",
+          "reach": "severny_nizhneyansk_cm",
+          "needed_cm": 151.82,
+          "observed_cm": 175,
+          "depth_check": true
+        },
+        {
+          "trip_id": "lightering",
+          "on": "2026-09-22",
+          "reach": "kuyga_severny_cm",
+          "needed_cm": 119.7,
+          "observed_cm": 160,
+          "depth_check": true
+        }
+      ]
+    }
+  }
+}

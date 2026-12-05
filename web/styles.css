@@ -7,3 +7,6 @@
 /* Task controls and route information remain readable at browser default size. */
 .filter-chip,.evidence-row label,.evidence-row select,.route-card-sub,.mode-tag,.source-link,.detail-description,.detail-field strong{font-size:14px}
 .filter-label{font-size:14px}.search input,.search input::placeholder{font-size:14px}.evidence-tag,.detail-evidence{font-size:12px}.source-note{font-size:14px}
+.page-actions{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.page-actions a{text-decoration:none}
+@media(max-width:600px){.page-heading{flex-wrap:wrap}}

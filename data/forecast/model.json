@@ -1,0 +1,1913 @@
+{
+  "schema_version": 1,
+  "data_sha256": {
+    "water_2026.csv": "a68fb8a715c132cb45e43c009e880df0d86ff73f6536e31be3cee9f6d61f0256",
+    "ice_yubileynaya.csv": "92a55a4382452c94b630d0f766cce8e84c6f913ad82fbd02831f8d1273f38425"
+  },
+  "water": {
+    "station": "Усть-Куйга",
+    "source": "ФБУ «Администрация Ленского бассейна», северные радиобюллетени РЕЧ-22",
+    "splits": {
+      "train_target_through": "2026-08-02",
+      "calibration_issue_after": "2026-08-02",
+      "calibration_target_through": "2026-08-23",
+      "test_issue_after": "2026-08-23",
+      "test_target_through": "2026-09-19"
+    },
+    "models": {
+      "stage_cm": {
+        "1": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.5336314514272996,
+              -0.3779838317941661,
+              0.24271791619214678
+            ]
+          },
+          "residual_interval": [
+            -35.27985709122836,
+            30.8743763372317
+          ],
+          "n_train": 43,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 13,
+                "mae": 22.806,
+                "rmse": 28.246,
+                "mean_error_prediction_minus_actual": 7.362
+              },
+              "test": {
+                "n": 19,
+                "mae": 10.096,
+                "rmse": 11.57,
+                "mean_error_prediction_minus_actual": 10.096
+              },
+              "residual_interval": [
+                -35.27985709122836,
+                30.8743763372317
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 13,
+                "mae": 28.692,
+                "rmse": 33.626,
+                "mean_error_prediction_minus_actual": 11.154
+              },
+              "test": {
+                "n": 19,
+                "mae": 15.526,
+                "rmse": 16.401,
+                "mean_error_prediction_minus_actual": 15.526
+              },
+              "residual_interval": [
+                -47.199999999999996,
+                33.000000000000014
+              ]
+            }
+          },
+          "test_interval_coverage": 1.0
+        },
+        "2": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.44273551081579837,
+              -0.4243615018799471,
+              0.45623061456541186
+            ]
+          },
+          "residual_interval": [
+            -86.13495199392311,
+            22.50777211699681
+          ],
+          "n_train": 42,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 12,
+                "mae": 46.24,
+                "rmse": 58.458,
+                "mean_error_prediction_minus_actual": 21.298
+              },
+              "test": {
+                "n": 18,
+                "mae": 28.069,
+                "rmse": 29.474,
+                "mean_error_prediction_minus_actual": 22.962
+              },
+              "residual_interval": [
+                -86.13495199392311,
+                22.50777211699681
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 12,
+                "mae": 51.083,
+                "rmse": 61.429,
+                "mean_error_prediction_minus_actual": 26.25
+              },
+              "test": {
+                "n": 18,
+                "mae": 32.944,
+                "rmse": 33.676,
+                "mean_error_prediction_minus_actual": 28.389
+              },
+              "residual_interval": [
+                -88.6,
+                25.9
+              ]
+            }
+          },
+          "test_interval_coverage": 0.944
+        },
+        "3": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.3227450772379787,
+              -0.09665323952192754,
+              0.32946882084405665
+            ]
+          },
+          "residual_interval": [
+            -137.7702631893426,
+            64.37201302423739
+          ],
+          "n_train": 41,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 11,
+                "mae": 70.881,
+                "rmse": 83.147,
+                "mean_error_prediction_minus_actual": 40.974
+              },
+              "test": {
+                "n": 17,
+                "mae": 44.854,
+                "rmse": 46.507,
+                "mean_error_prediction_minus_actual": 30.812
+              },
+              "residual_interval": [
+                -137.7702631893426,
+                64.37201302423739
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 11,
+                "mae": 73.909,
+                "rmse": 86.206,
+                "mean_error_prediction_minus_actual": 47.727
+              },
+              "test": {
+                "n": 17,
+                "mae": 49.706,
+                "rmse": 50.763,
+                "mean_error_prediction_minus_actual": 37.353
+              },
+              "residual_interval": [
+                -134.0,
+                58.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.941
+        },
+        "4": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.369639770773668,
+              0.3592982811155955,
+              -0.152681300259012
+            ]
+          },
+          "residual_interval": [
+            -177.0981874069215,
+            40.74983383819479
+          ],
+          "n_train": 40,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 86.677,
+                "rmse": 105.39,
+                "mean_error_prediction_minus_actual": 63.37
+              },
+              "test": {
+                "n": 16,
+                "mae": 58.284,
+                "rmse": 59.616,
+                "mean_error_prediction_minus_actual": 36.049
+              },
+              "residual_interval": [
+                -177.0981874069215,
+                40.74983383819479
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 89.5,
+                "rmse": 107.679,
+                "mean_error_prediction_minus_actual": 72.9
+              },
+              "test": {
+                "n": 16,
+                "mae": 63.75,
+                "rmse": 65.258,
+                "mean_error_prediction_minus_actual": 44.5
+              },
+              "residual_interval": [
+                -174.4,
+                32.8
+              ]
+            }
+          },
+          "test_interval_coverage": 0.875
+        },
+        "5": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.6289978436049324,
+              0.40593900133980937,
+              -0.5152774797554853
+            ]
+          },
+          "residual_interval": [
+            -158.64659230290042,
+            35.376648367306906
+          ],
+          "n_train": 39,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 99.429,
+                "rmse": 118.447,
+                "mean_error_prediction_minus_actual": 81.145
+              },
+              "test": {
+                "n": 15,
+                "mae": 69.328,
+                "rmse": 71.855,
+                "mean_error_prediction_minus_actual": 39.29
+              },
+              "residual_interval": [
+                -158.64659230290042,
+                35.376648367306906
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 104.5,
+                "rmse": 122.694,
+                "mean_error_prediction_minus_actual": 93.1
+              },
+              "test": {
+                "n": 15,
+                "mae": 75.0,
+                "rmse": 78.613,
+                "mean_error_prediction_minus_actual": 48.6
+              },
+              "residual_interval": [
+                -173.5,
+                23.299999999999997
+              ]
+            }
+          },
+          "test_interval_coverage": 0.8
+        },
+        "6": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.7585453422154685,
+              0.3251842797665393,
+              -0.6874662934933489
+            ]
+          },
+          "residual_interval": [
+            -189.28205031983788,
+            -21.595813233880232
+          ],
+          "n_train": 38,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 110.659,
+                "rmse": 126.341,
+                "mean_error_prediction_minus_actual": 104.11
+              },
+              "test": {
+                "n": 14,
+                "mae": 79.295,
+                "rmse": 83.582,
+                "mean_error_prediction_minus_actual": 42.376
+              },
+              "residual_interval": [
+                -189.28205031983788,
+                -21.595813233880232
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 121.6,
+                "rmse": 140.676,
+                "mean_error_prediction_minus_actual": 120.0
+              },
+              "test": {
+                "n": 14,
+                "mae": 85.0,
+                "rmse": 90.139,
+                "mean_error_prediction_minus_actual": 50.571
+              },
+              "residual_interval": [
+                -219.0,
+                -31.600000000000016
+              ]
+            }
+          },
+          "test_interval_coverage": 0.714
+        },
+        "7": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.9827783514191236,
+              0.2760324591121254,
+              -1.0973238335219377
+            ]
+          },
+          "residual_interval": [
+            -255.60046117971783,
+            -66.59841909584397
+          ],
+          "n_train": 37,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 135.46,
+                "rmse": 157.895,
+                "mean_error_prediction_minus_actual": 135.46
+              },
+              "test": {
+                "n": 13,
+                "mae": 82.573,
+                "rmse": 89.894,
+                "mean_error_prediction_minus_actual": 42.782
+              },
+              "residual_interval": [
+                -255.60046117971783,
+                -66.59841909584397
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 149.8,
+                "rmse": 168.114,
+                "mean_error_prediction_minus_actual": 149.8
+              },
+              "test": {
+                "n": 13,
+                "mae": 88.154,
+                "rmse": 97.031,
+                "mean_error_prediction_minus_actual": 48.462
+              },
+              "residual_interval": [
+                -257.1,
+                -66.2
+              ]
+            }
+          },
+          "test_interval_coverage": 0.615
+        },
+        "8": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.7693825636098849,
+              0.7686675145395528,
+              -1.8218739039413216
+            ]
+          },
+          "residual_interval": [
+            -282.7675666868683,
+            -74.22226825021191
+          ],
+          "n_train": 36,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 165.502,
+                "rmse": 188.892,
+                "mean_error_prediction_minus_actual": 165.502
+              },
+              "test": {
+                "n": 12,
+                "mae": 76.948,
+                "rmse": 90.542,
+                "mean_error_prediction_minus_actual": 41.227
+              },
+              "residual_interval": [
+                -282.7675666868683,
+                -74.22226825021191
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 170.1,
+                "rmse": 187.978,
+                "mean_error_prediction_minus_actual": 170.1
+              },
+              "test": {
+                "n": 12,
+                "mae": 84.583,
+                "rmse": 99.251,
+                "mean_error_prediction_minus_actual": 42.583
+              },
+              "residual_interval": [
+                -290.4,
+                -93.80000000000001
+              ]
+            }
+          },
+          "test_interval_coverage": 0.583
+        },
+        "9": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.8787497915541137,
+              0.9721501023689456,
+              -2.4695095223304735
+            ]
+          },
+          "residual_interval": [
+            -312.04247630355883,
+            -73.26130748879034
+          ],
+          "n_train": 35,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 175.753,
+                "rmse": 202.133,
+                "mean_error_prediction_minus_actual": 175.753
+              },
+              "test": {
+                "n": 12,
+                "mae": 71.528,
+                "rmse": 89.515,
+                "mean_error_prediction_minus_actual": 45.456
+              },
+              "residual_interval": [
+                -312.04247630355883,
+                -73.26130748879034
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 178.4,
+                "rmse": 196.804,
+                "mean_error_prediction_minus_actual": 178.4
+              },
+              "test": {
+                "n": 12,
+                "mae": 80.417,
+                "rmse": 99.301,
+                "mean_error_prediction_minus_actual": 42.75
+              },
+              "residual_interval": [
+                -288.1,
+                -74.4
+              ]
+            }
+          },
+          "test_interval_coverage": 0.583
+        },
+        "10": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -273.3,
+            -70.00000000000001
+          ],
+          "n_train": 34,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 10,
+                "mae": 188.099,
+                "rmse": 213.628,
+                "mean_error_prediction_minus_actual": 188.099
+              },
+              "test": {
+                "n": 12,
+                "mae": 60.439,
+                "rmse": 84.768,
+                "mean_error_prediction_minus_actual": 50.373
+              },
+              "residual_interval": [
+                -335.44308790774295,
+                -63.510929339632995
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 10,
+                "mae": 184.9,
+                "rmse": 202.43,
+                "mean_error_prediction_minus_actual": 184.9
+              },
+              "test": {
+                "n": 12,
+                "mae": 71.667,
+                "rmse": 95.031,
+                "mean_error_prediction_minus_actual": 42.5
+              },
+              "residual_interval": [
+                -273.3,
+                -70.00000000000001
+              ]
+            }
+          },
+          "test_interval_coverage": 0.5
+        }
+      },
+      "kuyga_severny_cm": {
+        "1": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -21.0,
+            1.0000000000000142
+          ],
+          "n_train": 29,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 20,
+                "mae": 14.083,
+                "rmse": 22.59,
+                "mean_error_prediction_minus_actual": 8.539
+              },
+              "test": {
+                "n": 26,
+                "mae": 23.577,
+                "rmse": 28.26,
+                "mean_error_prediction_minus_actual": 13.229
+              },
+              "residual_interval": [
+                -34.42402313987953,
+                12.725350335274044
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 20,
+                "mae": 8.5,
+                "rmse": 16.882,
+                "mean_error_prediction_minus_actual": 2.5
+              },
+              "test": {
+                "n": 26,
+                "mae": 12.115,
+                "rmse": 16.496,
+                "mean_error_prediction_minus_actual": 5.192
+              },
+              "residual_interval": [
+                -21.0,
+                1.0000000000000142
+              ]
+            }
+          },
+          "test_interval_coverage": 0.808
+        },
+        "2": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.18951015761213122,
+              0.3264264286948111,
+              -2.1721922074068574
+            ]
+          },
+          "residual_interval": [
+            -51.52853526777295,
+            10.02954159801079
+          ],
+          "n_train": 28,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 19,
+                "mae": 17.047,
+                "rmse": 26.84,
+                "mean_error_prediction_minus_actual": 11.665
+              },
+              "test": {
+                "n": 25,
+                "mae": 28.332,
+                "rmse": 32.28,
+                "mean_error_prediction_minus_actual": 16.606
+              },
+              "residual_interval": [
+                -51.52853526777295,
+                10.02954159801079
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 19,
+                "mae": 17.895,
+                "rmse": 28.098,
+                "mean_error_prediction_minus_actual": 5.263
+              },
+              "test": {
+                "n": 25,
+                "mae": 22.6,
+                "rmse": 26.058,
+                "mean_error_prediction_minus_actual": 10.6
+              },
+              "residual_interval": [
+                -42.0,
+                17.99999999999997
+              ]
+            }
+          },
+          "test_interval_coverage": 0.76
+        },
+        "3": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              -0.066879103138666,
+              0.5745682251580574,
+              -2.317448524360278
+            ]
+          },
+          "residual_interval": [
+            -61.68141637553854,
+            18.376529286985818
+          ],
+          "n_train": 27,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 18,
+                "mae": 23.737,
+                "rmse": 36.128,
+                "mean_error_prediction_minus_actual": 15.947
+              },
+              "test": {
+                "n": 24,
+                "mae": 35.631,
+                "rmse": 39.974,
+                "mean_error_prediction_minus_actual": 21.578
+              },
+              "residual_interval": [
+                -61.68141637553854,
+                18.376529286985818
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 18,
+                "mae": 26.667,
+                "rmse": 38.586,
+                "mean_error_prediction_minus_actual": 7.778
+              },
+              "test": {
+                "n": 24,
+                "mae": 32.292,
+                "rmse": 35.311,
+                "mean_error_prediction_minus_actual": 15.625
+              },
+              "residual_interval": [
+                -53.0,
+                53.00000000000001
+              ]
+            }
+          },
+          "test_interval_coverage": 0.75
+        },
+        "4": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              -0.05079306932904185,
+              0.07229448077566211,
+              -0.5065094328476364
+            ]
+          },
+          "residual_interval": [
+            -69.02397436512013,
+            45.62224184709595
+          ],
+          "n_train": 26,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 17,
+                "mae": 30.461,
+                "rmse": 44.279,
+                "mean_error_prediction_minus_actual": 12.826
+              },
+              "test": {
+                "n": 23,
+                "mae": 41.101,
+                "rmse": 44.71,
+                "mean_error_prediction_minus_actual": 22.153
+              },
+              "residual_interval": [
+                -69.02397436512013,
+                45.62224184709595
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 17,
+                "mae": 31.765,
+                "rmse": 45.504,
+                "mean_error_prediction_minus_actual": 10.588
+              },
+              "test": {
+                "n": 23,
+                "mae": 41.087,
+                "rmse": 44.465,
+                "mean_error_prediction_minus_actual": 20.652
+              },
+              "residual_interval": [
+                -68.0,
+                54.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.913
+        },
+        "5": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.09773136311352881,
+              -0.48750111086717923,
+              0.14359192700793197
+            ]
+          },
+          "residual_interval": [
+            -90.36050621773944,
+            45.272138023135085
+          ],
+          "n_train": 26,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 16,
+                "mae": 35.735,
+                "rmse": 50.118,
+                "mean_error_prediction_minus_actual": 16.075
+              },
+              "test": {
+                "n": 22,
+                "mae": 48.806,
+                "rmse": 54.305,
+                "mean_error_prediction_minus_actual": 26.393
+              },
+              "residual_interval": [
+                -90.36050621773944,
+                45.272138023135085
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 16,
+                "mae": 36.875,
+                "rmse": 51.174,
+                "mean_error_prediction_minus_actual": 14.375
+              },
+              "test": {
+                "n": 22,
+                "mae": 48.864,
+                "rmse": 53.862,
+                "mean_error_prediction_minus_actual": 25.682
+              },
+              "residual_interval": [
+                -90.0,
+                50.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.955
+        },
+        "6": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            37.999999999999986
+          ],
+          "n_train": 25,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 15,
+                "mae": 39.761,
+                "rmse": 54.157,
+                "mean_error_prediction_minus_actual": 21.507
+              },
+              "test": {
+                "n": 21,
+                "mae": 57.367,
+                "rmse": 63.425,
+                "mean_error_prediction_minus_actual": 28.49
+              },
+              "residual_interval": [
+                -100.0,
+                38.09979702699055
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 15,
+                "mae": 39.333,
+                "rmse": 53.479,
+                "mean_error_prediction_minus_actual": 22.0
+              },
+              "test": {
+                "n": 21,
+                "mae": 55.238,
+                "rmse": 60.964,
+                "mean_error_prediction_minus_actual": 30.0
+              },
+              "residual_interval": [
+                -100.0,
+                37.999999999999986
+              ]
+            }
+          },
+          "test_interval_coverage": 0.857
+        },
+        "7": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            10.0
+          ],
+          "n_train": 24,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 14,
+                "mae": 40.892,
+                "rmse": 54.938,
+                "mean_error_prediction_minus_actual": 30.553
+              },
+              "test": {
+                "n": 20,
+                "mae": 58.152,
+                "rmse": 65.643,
+                "mean_error_prediction_minus_actual": 31.638
+              },
+              "residual_interval": [
+                -100.0,
+                10.699203268488242
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 14,
+                "mae": 40.714,
+                "rmse": 54.837,
+                "mean_error_prediction_minus_actual": 30.714
+              },
+              "test": {
+                "n": 20,
+                "mae": 57.5,
+                "rmse": 65.192,
+                "mean_error_prediction_minus_actual": 32.0
+              },
+              "residual_interval": [
+                -100.0,
+                10.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.75
+        },
+        "8": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            0.0
+          ],
+          "n_train": 23,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 13,
+                "mae": 42.553,
+                "rmse": 56.285,
+                "mean_error_prediction_minus_actual": 40.657
+              },
+              "test": {
+                "n": 19,
+                "mae": 58.321,
+                "rmse": 67.25,
+                "mean_error_prediction_minus_actual": 34.044
+              },
+              "residual_interval": [
+                -100.0,
+                0.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 13,
+                "mae": 42.308,
+                "rmse": 56.228,
+                "mean_error_prediction_minus_actual": 40.769
+              },
+              "test": {
+                "n": 19,
+                "mae": 59.211,
+                "rmse": 68.085,
+                "mean_error_prediction_minus_actual": 33.421
+              },
+              "residual_interval": [
+                -100.0,
+                0.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.632
+        },
+        "9": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            -1.999999999999993
+          ],
+          "n_train": 22,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 12,
+                "mae": 49.488,
+                "rmse": 59.746,
+                "mean_error_prediction_minus_actual": 47.59
+              },
+              "test": {
+                "n": 18,
+                "mae": 58.263,
+                "rmse": 67.761,
+                "mean_error_prediction_minus_actual": 33.998
+              },
+              "residual_interval": [
+                -100.0,
+                -1.999999999999993
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 12,
+                "mae": 49.167,
+                "rmse": 59.931,
+                "mean_error_prediction_minus_actual": 49.167
+              },
+              "test": {
+                "n": 18,
+                "mae": 57.5,
+                "rmse": 67.546,
+                "mean_error_prediction_minus_actual": 33.611
+              },
+              "residual_interval": [
+                -100.0,
+                -1.999999999999993
+              ]
+            }
+          },
+          "test_interval_coverage": 0.444
+        },
+        "10": {
+          "selected": "ridge",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.2351481375699236,
+              0.39274542650429034,
+              -1.4575321507489793
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            -28.508863008235494
+          ],
+          "n_train": 21,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 11,
+                "mae": 58.046,
+                "rmse": 64.324,
+                "mean_error_prediction_minus_actual": 58.046
+              },
+              "test": {
+                "n": 17,
+                "mae": 52.327,
+                "rmse": 65.328,
+                "mean_error_prediction_minus_actual": 39.609
+              },
+              "residual_interval": [
+                -100.0,
+                -28.508863008235494
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 11,
+                "mae": 58.182,
+                "rmse": 64.385,
+                "mean_error_prediction_minus_actual": 58.182
+              },
+              "test": {
+                "n": 17,
+                "mae": 54.706,
+                "rmse": 66.332,
+                "mean_error_prediction_minus_actual": 34.118
+              },
+              "residual_interval": [
+                -100.0,
+                -30.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.471
+        }
+      },
+      "severny_nizhneyansk_cm": {
+        "1": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -21.0,
+            10.0
+          ],
+          "n_train": 36,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 20,
+                "mae": 8.494,
+                "rmse": 13.86,
+                "mean_error_prediction_minus_actual": 5.769
+              },
+              "test": {
+                "n": 26,
+                "mae": 9.304,
+                "rmse": 10.923,
+                "mean_error_prediction_minus_actual": 4.915
+              },
+              "residual_interval": [
+                -21.886836978201192,
+                5.043232528474724
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 20,
+                "mae": 7.5,
+                "rmse": 12.845,
+                "mean_error_prediction_minus_actual": 3.5
+              },
+              "test": {
+                "n": 26,
+                "mae": 7.692,
+                "rmse": 9.707,
+                "mean_error_prediction_minus_actual": 4.231
+              },
+              "residual_interval": [
+                -21.0,
+                10.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.923
+        },
+        "2": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -42.0,
+            11.999999999999993
+          ],
+          "n_train": 35,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 19,
+                "mae": 14.954,
+                "rmse": 24.283,
+                "mean_error_prediction_minus_actual": 11.587
+              },
+              "test": {
+                "n": 25,
+                "mae": 15.583,
+                "rmse": 18.342,
+                "mean_error_prediction_minus_actual": 10.011
+              },
+              "residual_interval": [
+                -45.36168624912489,
+                2.2285478810912287
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 19,
+                "mae": 14.211,
+                "rmse": 22.124,
+                "mean_error_prediction_minus_actual": 7.895
+              },
+              "test": {
+                "n": 25,
+                "mae": 14.6,
+                "rmse": 16.523,
+                "mean_error_prediction_minus_actual": 9.0
+              },
+              "residual_interval": [
+                -42.0,
+                11.999999999999993
+              ]
+            }
+          },
+          "test_interval_coverage": 0.88
+        },
+        "3": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -50.0,
+            9.000000000000021
+          ],
+          "n_train": 34,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 18,
+                "mae": 21.96,
+                "rmse": 32.311,
+                "mean_error_prediction_minus_actual": 18.33
+              },
+              "test": {
+                "n": 24,
+                "mae": 21.2,
+                "rmse": 25.081,
+                "mean_error_prediction_minus_actual": 14.665
+              },
+              "residual_interval": [
+                -53.78164347215418,
+                2.8599573408867127
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 18,
+                "mae": 20.556,
+                "rmse": 29.721,
+                "mean_error_prediction_minus_actual": 13.889
+              },
+              "test": {
+                "n": 24,
+                "mae": 20.625,
+                "rmse": 23.296,
+                "mean_error_prediction_minus_actual": 13.125
+              },
+              "residual_interval": [
+                -50.0,
+                9.000000000000021
+              ]
+            }
+          },
+          "test_interval_coverage": 0.875
+        },
+        "4": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -64.0,
+            0.0
+          ],
+          "n_train": 33,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 17,
+                "mae": 28.179,
+                "rmse": 39.487,
+                "mean_error_prediction_minus_actual": 25.294
+              },
+              "test": {
+                "n": 23,
+                "mae": 25.418,
+                "rmse": 30.808,
+                "mean_error_prediction_minus_actual": 19.268
+              },
+              "residual_interval": [
+                -67.42505982320093,
+                0.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 17,
+                "mae": 25.294,
+                "rmse": 37.021,
+                "mean_error_prediction_minus_actual": 20.588
+              },
+              "test": {
+                "n": 23,
+                "mae": 26.739,
+                "rmse": 29.47,
+                "mean_error_prediction_minus_actual": 17.174
+              },
+              "residual_interval": [
+                -64.0,
+                0.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.783
+        },
+        "5": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -75.0,
+            0.0
+          ],
+          "n_train": 32,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 16,
+                "mae": 31.533,
+                "rmse": 44.168,
+                "mean_error_prediction_minus_actual": 31.533
+              },
+              "test": {
+                "n": 22,
+                "mae": 28.4,
+                "rmse": 34.315,
+                "mean_error_prediction_minus_actual": 21.911
+              },
+              "residual_interval": [
+                -75.0,
+                0.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 16,
+                "mae": 30.0,
+                "rmse": 43.875,
+                "mean_error_prediction_minus_actual": 28.75
+              },
+              "test": {
+                "n": 22,
+                "mae": 31.591,
+                "rmse": 35.081,
+                "mean_error_prediction_minus_actual": 20.682
+              },
+              "residual_interval": [
+                -75.0,
+                0.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.727
+        },
+        "6": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -80.0,
+            0.0
+          ],
+          "n_train": 31,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 15,
+                "mae": 39.541,
+                "rmse": 52.828,
+                "mean_error_prediction_minus_actual": 39.541
+              },
+              "test": {
+                "n": 21,
+                "mae": 31.612,
+                "rmse": 39.287,
+                "mean_error_prediction_minus_actual": 26.649
+              },
+              "residual_interval": [
+                -78.33532476451333,
+                0.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 15,
+                "mae": 36.0,
+                "rmse": 51.769,
+                "mean_error_prediction_minus_actual": 36.0
+              },
+              "test": {
+                "n": 21,
+                "mae": 35.952,
+                "rmse": 40.341,
+                "mean_error_prediction_minus_actual": 24.048
+              },
+              "residual_interval": [
+                -80.0,
+                0.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.714
+        },
+        "7": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -94.0,
+            0.0
+          ],
+          "n_train": 30,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 14,
+                "mae": 46.875,
+                "rmse": 60.167,
+                "mean_error_prediction_minus_actual": 46.875
+              },
+              "test": {
+                "n": 20,
+                "mae": 34.353,
+                "rmse": 44.851,
+                "mean_error_prediction_minus_actual": 31.96
+              },
+              "residual_interval": [
+                -94.33786358479426,
+                0.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 14,
+                "mae": 43.571,
+                "rmse": 58.858,
+                "mean_error_prediction_minus_actual": 43.571
+              },
+              "test": {
+                "n": 20,
+                "mae": 39.25,
+                "rmse": 45.373,
+                "mean_error_prediction_minus_actual": 27.25
+              },
+              "residual_interval": [
+                -94.0,
+                0.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.7
+        },
+        "8": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            0.0
+          ],
+          "n_train": 29,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 13,
+                "mae": 54.348,
+                "rmse": 66.314,
+                "mean_error_prediction_minus_actual": 54.348
+              },
+              "test": {
+                "n": 19,
+                "mae": 38.52,
+                "rmse": 49.048,
+                "mean_error_prediction_minus_actual": 37.362
+              },
+              "residual_interval": [
+                -100.0,
+                0.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 13,
+                "mae": 52.308,
+                "rmse": 65.163,
+                "mean_error_prediction_minus_actual": 52.308
+              },
+              "test": {
+                "n": 19,
+                "mae": 40.789,
+                "rmse": 49.511,
+                "mean_error_prediction_minus_actual": 30.263
+              },
+              "residual_interval": [
+                -100.0,
+                0.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.684
+        },
+        "9": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            -1.999999999999993
+          ],
+          "n_train": 28,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 12,
+                "mae": 61.637,
+                "rmse": 71.39,
+                "mean_error_prediction_minus_actual": 61.637
+              },
+              "test": {
+                "n": 18,
+                "mae": 42.122,
+                "rmse": 52.072,
+                "mean_error_prediction_minus_actual": 41.662
+              },
+              "residual_interval": [
+                -100.0,
+                -1.999999999999993
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 12,
+                "mae": 60.833,
+                "rmse": 70.77,
+                "mean_error_prediction_minus_actual": 60.833
+              },
+              "test": {
+                "n": 18,
+                "mae": 39.722,
+                "rmse": 51.921,
+                "mean_error_prediction_minus_actual": 31.944
+              },
+              "residual_interval": [
+                -100.0,
+                -1.999999999999993
+              ]
+            }
+          },
+          "test_interval_coverage": 0.778
+        },
+        "10": {
+          "selected": "persistence",
+          "coefficients": {
+            "intercept": 0.0,
+            "weights": [
+              0.0,
+              0.0,
+              0.0
+            ]
+          },
+          "residual_interval": [
+            -100.0,
+            -20.0
+          ],
+          "n_train": 27,
+          "metrics": {
+            "ridge": {
+              "calibration": {
+                "n": 11,
+                "mae": 68.182,
+                "rmse": 75.378,
+                "mean_error_prediction_minus_actual": 68.182
+              },
+              "test": {
+                "n": 17,
+                "mae": 45.22,
+                "rmse": 53.795,
+                "mean_error_prediction_minus_actual": 45.22
+              },
+              "residual_interval": [
+                -100.0,
+                -20.0
+              ]
+            },
+            "persistence": {
+              "calibration": {
+                "n": 11,
+                "mae": 68.182,
+                "rmse": 75.378,
+                "mean_error_prediction_minus_actual": 68.182
+              },
+              "test": {
+                "n": 17,
+                "mae": 39.706,
+                "rmse": 54.002,
+                "mean_error_prediction_minus_actual": 33.824
+              },
+              "residual_interval": [
+                -100.0,
+                -20.0
+              ]
+            }
+          },
+          "test_interval_coverage": 0.765
+        }
+      }
+    }
+  },
+  "ice": {
+    "station": "Яна — Юбилейная (NSIDC 69)",
+    "source": "NSIDC G01187 / Copernicus ERA5 (через Open-Meteo)",
+    "splits": {
+      "train_through": 1975,
+      "calibration": [
+        1976,
+        1983
+      ],
+      "test": [
+        1984,
+        1992
+      ]
+    },
+    "models": {
+      "spring_drift": {
+        "selected": "seasonal_median",
+        "coefficients": {
+          "intercept": 16.5,
+          "weights": [
+            0.0,
+            0.0,
+            0.0
+          ]
+        },
+        "residual_interval": [
+          -7.0,
+          5.5
+        ],
+        "n_train": 30,
+        "metrics": {
+          "ridge": {
+            "calibration": {
+              "n": 8,
+              "mae": 4.777,
+              "rmse": 5.533,
+              "mean_error_prediction_minus_actual": 0.294
+            },
+            "test": {
+              "n": 9,
+              "mae": 3.453,
+              "rmse": 4.348,
+              "mean_error_prediction_minus_actual": -2.396
+            },
+            "residual_interval": [
+              -8.254636818810985,
+              4.872110857831689
+            ]
+          },
+          "seasonal_median": {
+            "calibration": {
+              "n": 8,
+              "mae": 4.75,
+              "rmse": 5.5,
+              "mean_error_prediction_minus_actual": -0.0
+            },
+            "test": {
+              "n": 9,
+              "mae": 3.944,
+              "rmse": 5.48,
+              "mean_error_prediction_minus_actual": -0.5
+            },
+            "residual_interval": [
+              -7.0,
+              5.5
+            ]
+          }
+        },
+        "test_interval_coverage": 0.778
+      },
+      "ice_free": {
+        "selected": "ridge",
+        "coefficients": {
+          "intercept": 12.483779959731706,
+          "weights": [
+            0.14300678877940665,
+            -0.13817749362150397,
+            0.009459680982387999
+          ]
+        },
+        "residual_interval": [
+          -1.3598460374527988,
+          3.2482406642834176
+        ],
+        "n_train": 29,
+        "metrics": {
+          "ridge": {
+            "calibration": {
+              "n": 8,
+              "mae": 1.9,
+              "rmse": 2.197,
+              "mean_error_prediction_minus_actual": -1.158
+            },
+            "test": {
+              "n": 9,
+              "mae": 3.47,
+              "rmse": 4.56,
+              "mean_error_prediction_minus_actual": -1.225
+            },
+            "residual_interval": [
+              -1.3598460374527988,
+              3.2482406642834176
+            ]
+          },
+          "seasonal_median": {
+            "calibration": {
+              "n": 8,
+              "mae": 2.75,
+              "rmse": 2.915,
+              "mean_error_prediction_minus_actual": -2.0
+            },
+            "test": {
+              "n": 9,
+              "mae": 4.111,
+              "rmse": 5.897,
+              "mean_error_prediction_minus_actual": -1.222
+            },
+            "residual_interval": [
+              -1.2999999999999998,
+              4.0
+            ]
+          }
+        },
+        "test_interval_coverage": 0.444
+      },
+      "first_ice": {
+        "selected": "ridge",
+        "coefficients": {
+          "intercept": 14.362392828895258,
+          "weights": [
+            0.2466728808518426,
+            0.012989220008066578,
+            -1.6734001422075817
+          ]
+        },
+        "residual_interval": [
+          -2.135181651082942,
+          3.1353298496266184
+        ],
+        "n_train": 30,
+        "metrics": {
+          "ridge": {
+            "calibration": {
+              "n": 8,
+              "mae": 1.872,
+              "rmse": 2.284,
+              "mean_error_prediction_minus_actual": -0.57
+            },
+            "test": {
+              "n": 8,
+              "mae": 3.602,
+              "rmse": 4.35,
+              "mean_error_prediction_minus_actual": 0.233
+            },
+            "residual_interval": [
+              -2.135181651082942,
+              3.1353298496266184
+            ]
+          },
+          "seasonal_median": {
+            "calibration": {
+              "n": 8,
+              "mae": 2.5,
+              "rmse": 3.536,
+              "mean_error_prediction_minus_actual": -1.75
+            },
+            "test": {
+              "n": 8,
+              "mae": 3.375,
+              "rmse": 4.514,
+              "mean_error_prediction_minus_actual": -0.625
+            },
+            "residual_interval": [
+              -0.8999999999999998,
+              5.6
+            ]
+          }
+        },
+        "test_interval_coverage": 0.25
+      },
+      "freeze_up": {
+        "selected": "ridge",
+        "coefficients": {
+          "intercept": 24.824270857261368,
+          "weights": [
+            0.19465400982868308,
+            -0.0029518850851539494,
+            -3.9252445836289396
+          ]
+        },
+        "residual_interval": [
+          -3.9467809445754454,
+          3.015298996306292
+        ],
+        "n_train": 30,
+        "metrics": {
+          "ridge": {
+            "calibration": {
+              "n": 8,
+              "mae": 2.732,
+              "rmse": 2.961,
+              "mean_error_prediction_minus_actual": 0.015
+            },
+            "test": {
+              "n": 8,
+              "mae": 2.413,
+              "rmse": 3.123,
+              "mean_error_prediction_minus_actual": 0.548
+            },
+            "residual_interval": [
+              -3.9467809445754454,
+              3.015298996306292
+            ]
+          },
+          "seasonal_median": {
+            "calibration": {
+              "n": 8,
+              "mae": 3.125,
+              "rmse": 3.26,
+              "mean_error_prediction_minus_actual": -0.125
+            },
+            "test": {
+              "n": 8,
+              "mae": 2.5,
+              "rmse": 3.202,
+              "mean_error_prediction_minus_actual": 0.25
+            },
+            "residual_interval": [
+              -4.0,
+              3.3
+            ]
+          }
+        },
+        "test_interval_coverage": 0.625
+      }
+    }
+  }
+}

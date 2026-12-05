@@ -1,0 +1,129 @@
+{
+  "snapshot": {
+    "name": "Нижняя Яна — Усть-Куйга",
+    "data_status": "synthetic",
+    "as_of": "2026-09-20",
+    "horizon_end": "2027-01-20",
+    "shipments": [
+      {
+        "id": "food", "label": "Продовольствие", "cargo_type": "food", "priority": 1,
+        "origin": "nizhneyansk", "replacement_origin": "yakutsk", "destination": "ust_kuyga",
+        "ready_on": "2026-09-20", "due_on": "2026-09-29", "mass_kg": 11000,
+        "approved_plan": [{"trip_id": "original-barge", "mass_kg": 11000}]
+      },
+      {
+        "id": "equipment", "label": "Оборудование по муниципальной заявке", "cargo_type": "equipment", "priority": 2,
+        "origin": "nizhneyansk", "replacement_origin": "batagay", "destination": "ust_kuyga",
+        "ready_on": "2026-09-20", "due_on": "2026-09-29", "mass_kg": 18000, "delivered_kg": 2000,
+        "fixed_arrivals": [{"mass_kg": 1000, "arrives_on": "2026-09-23"}],
+        "approved_plan": [{"trip_id": "original-barge", "mass_kg": 15000}]
+      },
+      {
+        "id": "construction", "label": "Коммерческие стройматериалы", "cargo_type": "construction", "priority": 3,
+        "origin": "nizhneyansk", "replacement_origin": "batagay", "destination": "ust_kuyga",
+        "ready_on": "2026-09-20", "due_on": "2027-01-20", "mass_kg": 18000,
+        "approved_plan": [{"trip_id": "winter-reserve", "mass_kg": 18000}]
+      }
+    ],
+    "trips": [
+      {
+        "id": "original-barge", "label": "Исходный рейс крупного судна", "mode": "water",
+        "origin": "nizhneyansk", "destination": "ust_kuyga", "departs_on": "2026-09-25", "arrives_on": "2026-09-28",
+        "capacity_kg": 40000, "cargo_types": ["food", "equipment", "construction"], "vehicles": ["Судно М-1"],
+        "passages": [
+          {"reach": "severny_nizhneyansk_cm", "on": "2026-09-26", "empty_draft_cm": 220, "full_draft_cm": 290, "clearance_cm": 20},
+          {"reach": "kuyga_severny_cm", "on": "2026-09-27", "empty_draft_cm": 220, "full_draft_cm": 290, "clearance_cm": 20}
+        ],
+        "cost": {"fixed_rub": 260000, "per_kg_rub": 18, "effective_from": "2026-09-20",
+                 "source": "Синтетическое допущение для рейса Нижнеянск → Усть-Куйга",
+                 "services": ["фрахт", "топливо", "погрузка и выгрузка"]},
+        "basis": "Исходная заявка, осадка и доступность судна заданы для сценария."
+      },
+      {
+        "id": "small-barge", "label": "Мелкосидящая баржа, прямой рейс", "mode": "water",
+        "origin": "nizhneyansk", "destination": "ust_kuyga", "departs_on": "2026-09-20", "arrives_on": "2026-09-23",
+        "capacity_kg": 17000, "cargo_types": ["food", "equipment", "construction"], "vehicles": ["Баржа Б-1", "Буксир Т-1"],
+        "handling_ids": ["ust-23"],
+        "passages": [
+          {"reach": "severny_nizhneyansk_cm", "on": "2026-09-21", "empty_draft_cm": 85, "full_draft_cm": 140, "clearance_cm": 20},
+          {"reach": "kuyga_severny_cm", "on": "2026-09-22", "empty_draft_cm": 85, "full_draft_cm": 140, "clearance_cm": 20}
+        ],
+        "cost": {"fixed_rub": 175000, "per_kg_rub": 24, "effective_from": "2026-09-20",
+                 "source": "Синтетическое допущение для рейса Нижнеянск → Усть-Куйга",
+                 "services": ["фрахт", "буксир", "погрузка и выгрузка"]},
+        "basis": "Ранний рейс мелкосидящего состава с резервом места разгрузки."
+      },
+      {
+        "id": "lightering", "label": "Лихтеровка у Северного", "mode": "water",
+        "origin": "nizhneyansk", "destination": "ust_kuyga", "departs_on": "2026-09-20", "arrives_on": "2026-09-23",
+        "capacity_kg": 12000, "cargo_types": ["food", "equipment"], "vehicles": ["Баржа Б-2", "Лихтер Л-1"],
+        "handling_ids": ["severny-22", "ust-23"], "transfer_at": ["Северный: перевалка на малую баржу"],
+        "passages": [
+          {"reach": "severny_nizhneyansk_cm", "on": "2026-09-21", "empty_draft_cm": 100, "full_draft_cm": 145, "clearance_cm": 20},
+          {"reach": "kuyga_severny_cm", "on": "2026-09-22", "empty_draft_cm": 70, "full_draft_cm": 112, "clearance_cm": 20}
+        ],
+        "cost": {"fixed_rub": 225000, "per_kg_rub": 36, "effective_from": "2026-09-20",
+                 "source": "Синтетическое допущение Нижнеянск → Северный → Усть-Куйга",
+                 "services": ["два водных плеча", "лихтеровка", "временное хранение", "выгрузка"]},
+        "basis": "На финальном участке применяется меньшая осадка лихтера. Площадка и техника заданы учебно."
+      },
+      {
+        "id": "air-a", "label": "Резервный авиарейс А", "mode": "air",
+        "origin": "yakutsk", "destination": "ust_kuyga", "departs_on": "2026-09-24", "arrives_on": "2026-09-24",
+        "capacity_kg": 6000, "cargo_types": ["food"], "vehicles": ["Воздушный слот А"],
+        "cost": {"fixed_rub": 60000, "per_kg_rub": 310, "effective_from": "2026-09-20",
+                 "source": "Синтетические полные расходы Якутск → Усть-Куйга; не договорная ставка",
+                 "services": ["авиаперевозка", "терминальная обработка", "подвоз и замещение"]},
+        "basis": "Учебный слот для замещения продовольствия со склада в Якутске."
+      },
+      {
+        "id": "air-b", "label": "Резервный авиарейс Б", "mode": "air",
+        "origin": "yakutsk", "destination": "ust_kuyga", "departs_on": "2026-09-25", "arrives_on": "2026-09-25",
+        "capacity_kg": 5000, "cargo_types": ["food"], "vehicles": ["Воздушный слот Б"],
+        "cost": {"fixed_rub": 65000, "per_kg_rub": 315, "effective_from": "2026-09-20",
+                 "source": "Синтетические полные расходы Якутск → Усть-Куйга; не договорная ставка",
+                 "services": ["авиаперевозка", "терминальная обработка", "подвоз и замещение"]},
+        "basis": "Второй учебный слот. Несовместимые с авиацией партии исключены."
+      },
+      {
+        "id": "winter-reserve", "label": "Зимний рейс из резервного склада", "mode": "winter",
+        "origin": "batagay", "destination": "ust_kuyga", "departs_on": "2027-01-14", "arrives_on": "2027-01-16",
+        "capacity_kg": 33000, "cargo_types": ["equipment", "construction"], "vehicles": ["Автоколонна З-1"],
+        "cost": {"fixed_rub": 210000, "per_kg_rub": 36, "effective_from": "2026-09-20",
+                 "source": "Синтетическое допущение Батагай → Усть-Куйга",
+                 "services": ["резервирование", "хранение до открытия", "зимняя перевозка", "выгрузка"]},
+        "basis": "Обратный рейс, фактическое открытие зимника и складской резерв моделируются условно."
+      }
+    ],
+    "handling": [
+      {"id": "severny-22", "name": "Северный: лихтеровка", "on": "2026-09-22", "capacity_kg": 9000},
+      {"id": "ust-23", "name": "Усть-Куйга: приёмка", "on": "2026-09-23", "capacity_kg": 24000}
+    ],
+    "stocks": [
+      {"destination": "ust_kuyga", "cargo_type": "food", "balance_kg": 3000,
+       "demand_per_day_kg": 500, "until": "2026-10-18"}
+    ]
+  },
+  "reference": [
+    {"shipment_id": "food", "mode": "air", "mass_kg": 11000, "arrives_on": "2026-10-15", "cost_rub": 3560000},
+    {"shipment_id": "equipment", "mode": "winter", "mass_kg": 15000, "arrives_on": "2027-01-16", "cost_rub": 750000},
+    {"shipment_id": "construction", "mode": "winter", "mass_kg": 18000, "arrives_on": "2027-01-16", "cost_rub": 938000}
+  ],
+  "evidence": [
+    {
+      "date": "2026-09-20",
+      "text": "Радиобюллетень: уровень Усть-Куйги 472 см над нулём поста; глубины Куйгинского и Ледяного перекатов 160 и 175 см соответственно.",
+      "url": "https://www.albvvp.ru/activity/sudovoditelyam/detail.php?section=north-bulletin&code=rech-22-sever-20-09-2026"
+    },
+    {
+      "date": "2026-09-25",
+      "text": "Введено ограничение по осадке на участке Усть-Куйга — Северный; 30 сентября закрыта судоходная обстановка до Нижнеянска.",
+      "url": "https://www.albvvp.ru/press-center/news/novosti-organizatsii/itogi-arkticheskoy-navigatsii-2026-goda-zakrytie-sudokhodnoy-obstanovki-na-rekakh-yana-i-indigirka/"
+    },
+    {
+      "date": "2026-10-15",
+      "text": "13 и 15 октября в Усть-Куйгу двумя авиарейсами доставлено 11 т продовольствия. Разбивка массы, аэропорт отправления и договорная цена не опубликованы.",
+      "url": "https://ysia.ru/v-yakutii-podveli-itogi-navigatsii-2026-goda-i-opredelili-zadachi-po-zimnemu-zavozu-gruzov/"
+    }
+  ]
+}

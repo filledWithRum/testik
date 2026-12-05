@@ -2,4 +2,5 @@
 *.py text eol=lf
 *.js text eol=lf
 *.css text eol=lf
+data/forecast/*.csv text eol=lf
 web/vendor/leaflet/LICENSE text eol=lf

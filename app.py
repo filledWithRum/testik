@@ -1,4 +1,4 @@
-"""Read-only map API. Forecasting and optimization can be added as Python services."""
+"""Yakutia reference map and the Lower Yana decision-support prototype."""
 
 import json
 import os
@@ -7,6 +7,8 @@ from pathlib import Path
 from fastapi import FastAPI
 from fastapi.responses import JSONResponse
 from fastapi.staticfiles import StaticFiles
+
+from planning.api import router as planning_router
 
 ROOT = Path(__file__).resolve().parent
 NETWORK_PATH = ROOT / "data/routes/yakutia.json"
@@ -53,7 +55,8 @@ def as_geojson(network: dict) -> dict:
     return {"type": "FeatureCollection", "features": features}
 
 
-app = FastAPI(title="Северный завоз · Карта Якутии", version="0.1.0")
+app = FastAPI(title="Северный завоз · Якутия", version="0.2.0")
+app.include_router(planning_router)
 
 
 @app.get("/api/health")
