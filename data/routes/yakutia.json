@@ -6,6 +6,14 @@
   "scope": "regional_reference_network",
   "geometry_notice": "Линии показывают связи между пунктами, а не фарватеры и трассы дорог. Координаты относятся к населённым пунктам.",
   "customer_notice": "Полный маршрутный план АО «Росатом Арктика» не опубликован. Связи относятся к региональной сети и другим операторам.",
+  "transport_modes": {
+    "air": {"label": "Грузовая авиация", "color": "#7044a5"},
+    "water": {"label": "Судно", "color": "#006e9d"},
+    "winter": {"label": "Зимник", "color": "#a65a15"},
+    "rail": {"label": "Железная дорога", "color": "#424a75"},
+    "road": {"label": "Авто / переправа", "color": "#157858"},
+    "icebreaker": {"label": "Ледокольное сопровождение", "color": "#22658a"}
+  },
   "points": [
     {
       "id": "berkakit",
@@ -105,6 +113,15 @@
       "role": "Пункт отправления угля",
       "coordinate_kind": "settlement_center",
       "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2024626&language=ru"
+    },
+    {
+      "id": "topolinoye",
+      "name": "Тополиное",
+      "lat": 64.07546,
+      "lon": 135.96959,
+      "role": "Промежуточный пункт зимника",
+      "coordinate_kind": "settlement_center",
+      "coordinate_source": "https://geocoding-api.open-meteo.com/v1/get?id=2015134&language=ru"
     }
   ],
   "routes": [
@@ -118,6 +135,7 @@
         "coal"
       ],
       "title": "Уголь к арктическому узлу",
+      "documented_cargo": "Уголь для Верхоянского района",
       "season": "Навигация",
       "operator": "ПАО «ЛОРП»",
       "description": "В публикации описаны суда класса «река — море» и перегрузка в Нижнеянске. Линия объединяет водную цепочку, не воспроизводит фарватер.",
@@ -140,10 +158,21 @@
         "coal"
       ],
       "title": "Доставка по Яне",
+      "documented_cargo": "Уголь для Верхоянского района",
       "season": "Навигация",
       "operator": "Перевозчик отдельного плеча не указан",
       "description": "Опубликована водная доставка угля из Нижнеянска в Усть-Куйгу.",
       "via": [],
+      "notices": [
+        {
+          "known_on": "2026-10-19",
+          "starts_on": "2026-09-30",
+          "ends_on": "2026-09-30",
+          "status": "closed",
+          "source_id": "navigation",
+          "text": "30 сентября завершилась судоходная обстановка на участке Усть-Куйга — Нижнеянск в навигацию 2026 года."
+        }
+      ],
       "geometry_kind": "schematic_connection",
       "operational_status": "not_checked",
       "ready_for_optimization": false,
@@ -162,6 +191,7 @@
         "coal"
       ],
       "title": "Зимний довоз в Батагай",
+      "documented_cargo": "Уголь для Верхоянского района",
       "season": "Зимник 2026–2027",
       "operator": "Не указан",
       "description": "Уголь вывозят после открытия зимника. Действующее разрешение и допустимая масса машин не загружены.",
@@ -184,6 +214,7 @@
         "coal"
       ],
       "title": "Из Нижнеянска автотранспортом",
+      "documented_cargo": "Уголь для Верхоянского района",
       "season": "Зимник 2026–2027",
       "operator": "Не указан",
       "description": "В сообщении приведён зимний путь из Нижнеянска в Батагай. Трасса дороги и места промежуточного хранения не установлены.",
@@ -206,12 +237,14 @@
         "coal"
       ],
       "title": "Зимник «Яна» через Тополиное",
+      "documented_cargo": "Уголь для Верхоянского района",
       "season": "Зимник 2026–2027",
       "operator": "ГУП «ЖКХ РС(Я)» — организатор",
-      "description": "Опубликован альтернативный путь Джебарики-Хая — Тополиное — Батагай. Координата Тополиного не добавлена: промежуточный пункт указан в описании.",
+      "description": "Опубликован альтернативный путь Джебарики-Хая — Тополиное — Батагай. Перегрузка и возможность доставки в Тополиное не подтверждены.",
       "via": [
         "Тополиное"
       ],
+      "via_point_ids": ["topolinoye"],
       "geometry_kind": "schematic_connection",
       "operational_status": "not_checked",
       "ready_for_optimization": false,
@@ -466,10 +499,10 @@
     },
     {
       "id": "rail",
-      "title": "Грузовая линия Томмот — Нижний Бестях",
+      "title": "Железнодорожная линия Беркакит — Томмот — Нижний Бестях",
       "publisher": "АО «АК „Железные дороги Якутии“»",
       "published_at": null,
-      "url": "https://rw-y.ru/press/news/v-avguste-zheleznodorozhnyy-vokzal-nizhniy-bestyakh-otmetil-svoe-10-letie/?special=Y"
+      "url": "https://rw-y.ru/about/history/"
     },
     {
       "id": "tlc",

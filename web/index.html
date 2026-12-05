@@ -4,72 +4,85 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <meta name="theme-color" content="#102f45">
-  <meta name="description" content="Карта транспортных связей северного завоза в Якутии. Источники, виды транспорта и статус подтверждения каждого направления.">
-  <title>Северный завоз — карта Якутии</title>
+  <title>Северный завоз — маршруты Якутии</title>
   <link rel="icon" href="/assets/compass.svg" type="image/svg+xml">
   <link rel="stylesheet" href="/vendor/leaflet/leaflet.css">
-  <link rel="stylesheet" href="/styles.css">
+  <link rel="stylesheet" href="/routes.css">
   <script defer src="/vendor/leaflet/leaflet.js"></script>
   <script defer src="/app.js"></script>
 </head>
 <body>
-  <div class="app-shell">
-    <aside class="rail" aria-label="Разделы проекта">
-      <a class="brand-symbol" href="/" aria-label="Северный завоз, главная"><img src="/assets/compass.svg" width="40" height="40" alt=""></a>
-      <div class="rail-label">СЗ</div>
-      <div class="rail-divider"></div>
-      <button class="rail-item active" id="nav-map" aria-label="Карта маршрутов" title="Карта маршрутов"><span data-icon="map"></span></button>
-      <button class="rail-item" id="nav-sources" aria-label="Открыть источники" title="Источники"><span data-icon="book"></span></button>
-      <span class="rail-spacer"></span>
-      <span class="rail-tag">ПРОТОТИП</span>
-    </aside>
-    <div class="workspace">
-      <header class="topbar">
-        <div class="product-name">СЕВЕРНЫЙ ЗАВОЗ <span>/</span> <span class="product-sub">Планирование поставок</span></div>
-        <div class="top-meta"><span class="region-pill">Республика Саха (Якутия)</span><span class="archive-pill">Обзор 2026–2027</span></div>
-      </header>
-      <main>
-        <section class="page-heading">
-          <div><div class="eyebrow">ТРАНСПОРТНАЯ СЕТЬ</div><h1>Пути к северным посёлкам</h1><p>Исследуйте связи, перегрузки и способы доставки в Якутии.</p></div>
-          <div class="page-actions">
-            <a class="button" href="/planning.html">Корректировка плана</a>
-            <button class="button export-button" id="export" disabled><span data-icon="download"></span> Скачать GeoJSON</button>
-          </div>
-        </section>
-        <section class="overview" aria-label="Состав карты">
-          <div class="overview-intro"><span class="small-icon" data-icon="layers"></span><div><strong>Основа первого модуля</strong><span>Региональная сеть для кейса «Росатом Арктики»</span></div></div>
-          <div class="stat"><strong id="point-count">—</strong><span>точек на карте</span></div>
-          <div class="stat"><strong id="route-count">—</strong><span>транспортных связей</span></div>
-          <div class="stat"><strong id="mode-count">—</strong><span>видов доставки</span></div>
-        </section>
-        <section class="map-workspace">
-          <aside class="route-panel" aria-label="Выбор транспортной связи">
-            <div class="panel-title"><h2>Маршруты и связи</h2><span id="visible-count" class="count-badge">0</span></div>
-            <label class="search"><span data-icon="search"></span><input id="search" type="search" placeholder="Пункт, маршрут или перевозчик" aria-label="Поиск по маршрутам"></label>
-            <div class="filter-label">Способ доставки</div>
-            <div class="mode-filters" id="mode-filters" role="group" aria-label="Фильтр по транспорту"></div>
-            <div class="evidence-row"><label for="evidence">Основание</label><select id="evidence"><option value="all">Все связи</option><option value="documented">Опубликованные схемы</option><option value="service">Направления услуг</option><option value="candidate">Требуют проверки</option></select></div>
-            <div class="list-heading"><span>ОТКУДА И КУДА</span><button id="reset-filters" class="text-button">Сбросить</button></div>
-            <div id="route-list" class="route-list" aria-live="polite"><div class="empty-state">Загружаем транспортную сеть…</div></div>
-            <div class="panel-foot"><span data-icon="info"></span><span>Публикация схемы не подтверждает доступность перевозки сегодня.</span></div>
-          </aside>
-          <div class="map-column">
-            <div class="map-stage">
-              <div id="map" role="region" aria-label="Интерактивная карта транспортных связей Якутии"></div>
-              <div class="map-caption"><span class="caption-marker"></span> ЯКУТИЯ <span class="caption-sep">/</span> СХЕМА СВЯЗЕЙ</div>
-              <div class="map-actions"><button id="fit-map" class="map-button" title="Показать выбранные связи" aria-label="Показать выбранные связи"><span data-icon="focus"></span></button><button id="tiles-toggle" class="map-button" title="Подробная карта OpenStreetMap" aria-label="Включить подробную карту OpenStreetMap" aria-pressed="false"><span data-icon="layers"></span></button></div>
-              <div id="tile-status" class="tile-status" role="status" hidden></div>
-              <div class="map-legend" id="map-legend"></div>
-              <div class="geometry-note"><span class="dash-sample"></span> Связи схематичны. Фарватеры и трассы дорог не загружены.</div>
-            </div>
-            <article id="route-detail" class="route-detail" aria-live="polite"><div class="detail-placeholder"><span data-icon="map"></span><div><h2>Выберите связь на карте</h2><p>Здесь появятся схема доставки, перевозчик и источник.</p></div></div></article>
-          </div>
-        </section>
-        <footer class="page-footer"><span>Открытые данные · Проверено 4 декабря 2026</span><button class="text-button" id="about-data">О данных и источниках</button><span>Неофициальный исследовательский прототип</span></footer>
-      </main>
+  <header class="topbar">
+    <div class="page-width topbar-content">
+      <a class="brand" href="/"><img src="/assets/compass.svg" width="38" height="38" alt=""> Северный завоз</a>
+      <span class="reference-date" id="reference-date">Республика Саха (Якутия)</span>
     </div>
-  </div>
-  <dialog id="sources-dialog" aria-labelledby="sources-title"><div class="dialog-header"><div><div class="eyebrow">ПРОИСХОЖДЕНИЕ ДАННЫХ</div><h2 id="sources-title">Источники и границы карты</h2></div><button id="close-dialog" class="close-button" aria-label="Закрыть">×</button></div><p>Полный маршрутный план АО «Росатом Арктика» не раскрыт. На карте собраны региональные связи разных операторов. Принадлежность каждого направления Росатому не предполагается.</p><div class="source-note">Координаты — центры населённых пунктов, не причалы и аэропорты. Линии — обзорная схема. Сроки, стоимость, ёмкости и действующие ограничения ещё не загружены.</div><div id="sources-list"></div><p class="attribution">Координаты: <a href="https://open-meteo.com/en/docs/geocoding-api" target="_blank" rel="noopener noreferrer">Open-Meteo / GeoNames</a>. Географическая основа: <a href="https://www.naturalearthdata.com/about/terms-of-use/" target="_blank" rel="noopener noreferrer">Natural Earth, public domain</a>. Подробная карта: © участники OpenStreetMap.</p></dialog>
-  <noscript><div class="fatal-error">Для интерактивной карты включите JavaScript. Исходные данные доступны в репозитории в data/routes/yakutia.json.</div></noscript>
+  </header>
+  <main class="page-width">
+    <h1>Маршруты доставки по Якутии</h1>
+    <p class="intro">Выберите пункты и транспорт. Карта покажет прямые связи и цепочки с перегрузкой.</p>
+
+    <form class="card search-form" id="route-form" aria-label="Поиск маршрута">
+      <div class="address-fields">
+        <label><span class="point-label">А</span> Откуда
+          <input id="origin" list="settlements" placeholder="Населённый пункт" autocomplete="off" required>
+        </label>
+        <button class="button swap-button" id="swap" type="button" aria-label="Поменять пункты местами" title="Поменять пункты местами">⇄</button>
+        <label><span class="point-label point-end">Б</span> Куда
+          <input id="destination" list="settlements" placeholder="Населённый пункт" autocomplete="off" required>
+        </label>
+        <datalist id="settlements"></datalist>
+        <button class="button primary" id="find-routes" type="submit" disabled>Найти маршруты</button>
+      </div>
+      <fieldset class="transport-fields">
+        <legend>Виды транспорта</legend>
+        <div class="transport-options" id="transport-options"></div>
+      </fieldset>
+      <div class="file-row">
+        <label class="button file-picker" for="plan-file">
+          Прикрепить план
+          <input id="plan-file" type="file" accept=".pdf,.docx,.xlsx,.csv,.json,.txt">
+        </label>
+        <button id="remove-plan" class="link-button" type="button" hidden>Убрать файл</button>
+        <span class="muted" id="file-status" role="status">PDF, DOCX, XLSX, CSV, JSON, TXT · файл остаётся в браузере</span>
+      </div>
+    </form>
+
+    <section class="card map-card" aria-labelledby="map-title">
+      <div class="map-toolbar">
+        <h2 id="map-title">Карта</h2>
+        <div class="map-controls">
+          <select id="settlement-picker" aria-label="Посмотреть транспорт населённого пункта">
+            <option value="">Выбрать пункт на карте</option>
+          </select>
+          <button class="button" id="fit-map" type="button" disabled>Показать всё</button>
+          <button class="button" id="tiles-toggle" type="button" aria-pressed="false">Подложка OSM</button>
+        </div>
+      </div>
+      <p class="map-status" id="search-status" role="status">Загружаем справочник…</p>
+      <div id="map" role="region" aria-label="Интерактивная карта маршрутов"></div>
+      <p class="map-note" id="map-note">Линии маршрутов схематичны. Подложка рек показывает русла.</p>
+    </section>
+
+    <section class="card settlement-card" id="settlement-details" aria-labelledby="settlement-title" hidden></section>
+
+    <section class="card results-card" aria-labelledby="results-title">
+      <div class="results-heading">
+        <span class="eyebrow">После поиска</span>
+        <h2 id="results-title">Варианты доставки</h2>
+        <p id="results-hint" class="muted">Укажите пункт А и пункт Б, чтобы увидеть этапы перевозки.</p>
+      </div>
+      <div id="route-options" class="route-options" role="group" aria-label="Варианты маршрута"></div>
+      <div id="route-details" aria-live="polite"></div>
+      <div class="economics" id="economics">
+        <h3>Стоимость и выгода</h3>
+        <p>Оценка появится после подключения модели: затраты на перевозку и перевалку, сроки и сравнение вариантов.</p>
+      </div>
+    </section>
+    <footer><span>Справочная сеть · актуальность каждого плеча указана в карточке</span>
+      <a href="/api/network.geojson" download>Скачать сеть GeoJSON</a>
+    </footer>
+    <noscript>Для поиска маршрутов и просмотра карты включите JavaScript.</noscript>
+  </main>
 </body>
 </html>
